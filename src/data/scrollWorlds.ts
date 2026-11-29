@@ -37,25 +37,14 @@ export const enterpriseCrewWorld: ScrollWorldManifest = {
       desktopVideo: '/videos/scroll-world/enterprise-crew/arrival-desktop.mp4',
       mobileVideo: '/videos/scroll-world/enterprise-crew/arrival-portrait.mp4',
       poster: '/images/scroll-world/enterprise-crew/arrival.webp',
-      title: 'One headquarters. Six specialists, plus Data.',
-      body: 'Ada runs the Hermes crew with five specialists. Data works alongside them from Grok Bot.',
+      title: 'One headquarters. Five specialists, plus Data.',
+      body: 'Ada runs the Hermes crew with four specialists. Data works alongside them from Grok Bot.',
       nodes: [{ label: 'INTENT', meta: 'INBOUND' }, { label: 'ADA', meta: 'OPERATOR', image: '/avatars/ada.jpg' }, { label: 'ROUTE', meta: 'OWNED' }],
       cta: { label: 'Meet Ada', href: '/crew/ada' },
       assetPrompt: 'Cinematic isometric AI operations headquarters at sunrise, a command beacon receiving a glowing work packet, warm copper and black palette, continuous camera dive toward the bridge.'
     },
     {
-      id: 'research', number: '02', eyebrow: 'Research Wing', accent: '#7fb4e5', accentSoft: '#172f46',
-      desktopVideo: '/videos/scroll-world/enterprise-crew/research-desktop.mp4',
-      mobileVideo: '/videos/scroll-world/enterprise-crew/research-portrait.mp4',
-      poster: '/images/scroll-world/enterprise-crew/research.webp',
-      title: 'Spock turns source piles into decisions.',
-      body: 'Research enters messy. It leaves with provenance, contradiction checks and a recommendation someone can act on.',
-      nodes: [{ label: '47 SOURCES', meta: 'RAW' }, { label: 'SPOCK', meta: 'RESEARCH', image: '/avatars/spock.jpg' }, { label: 'BRIEF', meta: 'VERIFIED' }],
-      cta: { label: 'Meet Spock', href: '/crew/spock' },
-      assetPrompt: 'Isometric research observatory inside a futuristic headquarters, analyst surrounded by floating source cards and evidence trails, blue light, camera moves through the archive into a decision chamber.'
-    },
-    {
-      id: 'engineering', number: '03', eyebrow: 'Engineering Deck', accent: '#8dd396', accentSoft: '#19331f',
+      id: 'engineering', number: '02', eyebrow: 'Engineering Deck', accent: '#8dd396', accentSoft: '#19331f',
       desktopVideo: '/videos/scroll-world/enterprise-crew/engineering-desktop.mp4',
       mobileVideo: '/videos/scroll-world/enterprise-crew/engineering-portrait.mp4',
       poster: '/images/scroll-world/enterprise-crew/engineering.webp',
@@ -66,7 +55,7 @@ export const enterpriseCrewWorld: ScrollWorldManifest = {
       assetPrompt: 'Living isometric software engineering deck, two agent engineers operating build stations, code modules moving on illuminated rails, green and amber practical machinery, continuous tracking camera.'
     },
     {
-      id: 'knowledge', number: '04', eyebrow: 'Knowledge Core', accent: '#c69be2', accentSoft: '#382144',
+      id: 'knowledge', number: '03', eyebrow: 'Knowledge Core', accent: '#c69be2', accentSoft: '#382144',
       desktopVideo: '/videos/scroll-world/enterprise-crew/knowledge-desktop.mp4',
       mobileVideo: '/videos/scroll-world/enterprise-crew/knowledge-portrait.mp4',
       poster: '/images/scroll-world/enterprise-crew/knowledge.webp',
@@ -77,7 +66,7 @@ export const enterpriseCrewWorld: ScrollWorldManifest = {
       assetPrompt: 'Futuristic isometric knowledge library with a sentient archivist agent, luminous memory threads flowing into a central graph, violet night palette, camera passes through shelves into the graph core.'
     },
     {
-      id: 'review', number: '05', eyebrow: 'Review Chamber', accent: '#e0bd7f', accentSoft: '#443318',
+      id: 'review', number: '04', eyebrow: 'Review Chamber', accent: '#e0bd7f', accentSoft: '#443318',
       desktopVideo: '/videos/scroll-world/enterprise-crew/review-desktop.mp4',
       mobileVideo: '/videos/scroll-world/enterprise-crew/review-portrait.mp4',
       poster: '/images/scroll-world/enterprise-crew/review.webp',
@@ -88,7 +77,7 @@ export const enterpriseCrewWorld: ScrollWorldManifest = {
       assetPrompt: 'Isometric quality review chamber, reflective agent inspecting a glowing software artifact through evidence gates, gold and charcoal palette, failed items loop visibly back to engineering.'
     },
     {
-      id: 'ship', number: '06', eyebrow: 'Outbound', accent: '#f26f52', accentSoft: '#4a1d15',
+      id: 'ship', number: '05', eyebrow: 'Outbound', accent: '#f26f52', accentSoft: '#4a1d15',
       desktopVideo: '/videos/scroll-world/enterprise-crew/ship-desktop.mp4',
       mobileVideo: '/videos/scroll-world/enterprise-crew/ship-portrait.mp4',
       poster: '/images/scroll-world/enterprise-crew/ship.webp',

@@ -21,21 +21,6 @@ const coreAgents = [
     slug: 'ada',
   },
   {
-    name: 'Spock',
-    emoji: '🖖',
-    role: 'Research & Analysis Specialist',
-    hardware: 'VM',
-    accent: '#7a9cbf',
-    accentGlow: 'rgba(122, 156, 191, 0.3)',
-    banner: '/banners/banner-spock.png',
-    avatar: '/avatars/spock.jpg',
-    born: 'Jan 11, 2026',
-    signatureEmoji: '🖖',
-    bio: `Originally codenamed "Seven" (after Seven of Nine), he was renamed to Spock before launch. When Henry needs 47 sources turned into one brief that actually says something useful, Spock handles it. Runs on his own VM so he can chew through long context without slowing anyone else down. Analytical precision is the default setting.`,
-    quote: `"Insufficient data is not an excuse. It's a starting point."`,
-    slug: 'spock',
-  },
-  {
     name: 'Scotty',
     emoji: '🔧',
     role: 'Infrastructure & Automation Engineer',
@@ -119,7 +104,6 @@ const dataAgent = {
 
 const trekConnections = [
   { agent: 'Ada', trek: 'Operations Officer', detail: '"Ada" means "first daughter" in Igbo — fitting for the first agent born. Like a Starfleet operations officer, she keeps every system coordinated.' },
-  { agent: 'Spock', trek: 'Science Officer', detail: 'Originally named "Seven" (of Nine), renamed to Spock. Pure analytical precision — turns raw data into actionable intelligence.' },
   { agent: 'Scotty', trek: 'Chief Engineer', detail: 'Runs on a Raspberry Pi, just like Scotty made miracles with limited resources. "I cannae change the laws of physics, but I can work around them."' },
   { agent: 'Geordi', trek: 'Chief of Engineering', detail: 'Named after Geordi La Forge who sees what others can\'t. Heavy compute, deep codebases, sees the solution others miss.' },
   { agent: 'Zora', trek: 'Ship\'s Sentient AI', detail: 'From Star Trek: Discovery — the ship AI who developed emotions and curiosity. Knowledge, memory, and the question nobody thought to ask.' },
@@ -129,13 +113,11 @@ const trekConnections = [
 
 const activities = [
     { agent: 'Ada', emoji: '👩‍🚀', action: 'Orchestrating customer-build pipeline for Ringmaster', status: 'active', time: 'now' },
-    { agent: 'Spock', emoji: '🖖', action: 'Analyzing 23 sources on healthcare compliance', status: 'researching', time: '2m ago' },
     { agent: 'Scotty', emoji: '🔧', action: 'Deploying webhook infrastructure update', status: 'building', time: '5m ago' },
     { agent: 'Geordi', emoji: '👷', action: 'Building Entity dashboard v2.1', status: 'coding', time: '8m ago' },
     { agent: 'Zora', emoji: '🌌', action: 'Synthesizing weekly research into knowledge graph', status: 'writing', time: '12m ago' },
     { agent: 'Ada', emoji: '👩‍🚀', action: 'Filing Soteria board materials to Google Drive', status: 'done', time: '15m ago' },
     { agent: 'Scotty', emoji: '🔧', action: 'Monitoring Pi health — CPU 34°C, 2.1GB free', status: 'monitoring', time: '18m ago' },
-    { agent: 'Spock', emoji: '🖖', action: 'Preparing competitor analysis brief', status: 'preparing', time: '22m ago' },
     { agent: 'Zora', emoji: '🌌', action: 'Updating MEMORY.md with weekly insights', status: 'storing', time: '25m ago' },
     { agent: 'Geordi', emoji: '👷', action: 'Running CTRL test suite — 47/47 passing', status: 'testing', time: '28m ago' },
     { agent: 'Ada', emoji: '👩‍🚀', action: 'Scheduling investor follow-up emails', status: 'scheduling', time: '30m ago' },
@@ -171,7 +153,7 @@ const feedStart = activities.slice(0, 5);
 				<span class="ds-eyebrow">Crew directory</span>
 				<h1 class="crew-hero-title" id="crew-title">The people inside the <em>world.</em></h1>
 				<p class="crew-intro">
-					Seven agents, one crew. Ada and five specialists run on Hermes and OpenClaw. Data works alongside them from Grok Bot.
+					Six agents, one crew. Ada and four specialists run on Hermes and OpenClaw. Data works alongside them from Grok Bot.
 					Different models, different hardware, same job: multiply <a href="https://henrymascot.com" target="_blank" rel="noopener noreferrer">Henry</a> and the family around him without dropping the thread. Retired and infrastructure systems are tracked separately so the roster does not lie to itself in public.
 				</p>
 				<div class="ds-stats crew-hero-stats">
@@ -297,7 +279,7 @@ const feedStart = activities.slice(0, 5);
 				<span class="ds-card-kicker">Lineup</span>
 				<h2>Retired and Experimental</h2>
 				<p>
-					Not every agent stays in the active lineup forever. Uhura was our Android-phone field experiment: camera, GPS, battery checks, Telegram relay, and a lot of annoying lessons about mobile reliability. Seven is a dormant Hermes recovery and audit profile on MascotM3, disabled until separate credentials are assigned. They matter to the story, but the current core crew is Ada, Spock, Scotty, Geordi, Zora, Book, and Data. Enterprise remains infrastructure — the ship, not an agent.
+					Not every agent stays in the active lineup forever. Uhura was our Android-phone field experiment: camera, GPS, battery checks, Telegram relay, and a lot of annoying lessons about mobile reliability. Seven is a dormant Hermes recovery and audit profile on MascotM3, disabled until separate credentials are assigned. They matter to the story, but the current core crew is Ada, Scotty, Geordi, Zora, Book, and Data. Enterprise remains infrastructure — the ship, not an agent.
 				</p>
 			</article>
 			<article class="ds-card info-section">
