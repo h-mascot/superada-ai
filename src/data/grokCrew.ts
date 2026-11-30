@@ -1,5 +1,5 @@
 /**
- * DRAFT: Grok Bot crew listed under Data on /about. Not final; awaiting Henry's OK.
+ * Grok Bot crew listed under Data on /about. Approved by Henry 30 Nov 2026.
  * Lines come only from each agent's own Grok Bot profile. Grok Bot agents never go on the main crew grid.
  * Avatars without a portrait use the Grok Bot app's default mark.
  */
