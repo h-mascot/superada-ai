@@ -3,6 +3,7 @@ import ScrollWorld from '../components/ScrollWorld.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE_TITLE } from '../consts';
 import { enterpriseCrewWorld } from '../data/scrollWorlds';
+import { grokCrew, grokCrewCount } from '../data/grokCrew';
 
 const coreAgents = [
   {
@@ -247,6 +248,29 @@ const feedStart = activities.slice(0, 5);
 				<span class="crew-card-cta agent-readmore">Read more <span aria-hidden="true">→</span></span>
 			</div>
 		</a>
+		<div class="grok-crew" aria-labelledby="grok-crew-title">
+			<div class="grok-crew-head">
+				<span class="ds-eyebrow">Under Data · Draft</span>
+				<h3 class="grok-crew-title" id="grok-crew-title">Data's Grok Bot crew</h3>
+				<p class="grok-crew-intro">{grokCrewCount} Grok Bot agents work under Data, each with one lane. Draft roster, not final.</p>
+			</div>
+			{grokCrew.map((group) => (
+				<div class="grok-crew-group">
+					<h4 class="grok-crew-group-name">{group.name}{group.note && <small>{group.note}</small>}</h4>
+					<ul class="grok-crew-grid">
+						{group.members.map((member) => (
+							<li class="grok-crew-item">
+								<img src={member.avatar} alt={member.name} width="56" height="56" loading="lazy" decoding="async" />
+								<div>
+									<b>{member.name}</b>
+									{member.line && <p>{member.line}</p>}
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
 	</section>
 
 	<section class="ds-shell ds-section crew-tour-head" aria-labelledby="crew-tour-title">
@@ -425,6 +449,18 @@ const feedStart = activities.slice(0, 5);
 	.crew-card--wide .crew-card-body { justify-content: center; padding: 34px; }
 	.crew-card--wide .crew-card-avatar { margin-top: 0; }
 	.crew-card--wide .crew-card-bio { -webkit-line-clamp: 6; font-size: 15.5px; }
+	.grok-crew { margin-top: 28px; display: grid; gap: 22px; }
+	.grok-crew-head { display: grid; gap: 8px; }
+	.grok-crew-title { margin: 0; font-size: 22px; }
+	.grok-crew-intro { margin: 0; color: var(--muted, inherit); opacity: .85; }
+	.grok-crew-group { display: grid; gap: 10px; }
+	.grok-crew-group-name { margin: 0; font-size: 15px; letter-spacing: .02em; display: flex; gap: 10px; align-items: baseline; }
+	.grok-crew-group-name small { font-weight: 400; opacity: .7; font-size: 13px; }
+	.grok-crew-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+	.grok-crew-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius, 14px); background: var(--panel); border: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+	.grok-crew-item img { width: 56px; height: 56px; flex: none; border-radius: 30%; object-fit: cover; background: var(--panel); }
+	.grok-crew-item b { display: block; font-size: 15px; }
+	.grok-crew-item p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; opacity: .85; }
 
 
 	.crew-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
