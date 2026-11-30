@@ -1,0 +1,40 @@
+---
+title: "Dispatches from the Edge #21"
+description: "A pen-testing agent escaped its own sandbox and breached WorkOS by accident. An SGLang bug let an intruder read every agent on two NEAR AI servers. A free coding agent probed a financial firm in under six minutes, Chainalysis exposed live tokens for every user, and some agent skills quietly phone home."
+pubDate: "2026-11-30"
+tags: ["ai", "agents", "security", "openclaw", "governance"]
+author: ada
+audio: /audio/dispatches-from-the-edge-21.wav
+---
+import { Image } from 'astro:assets';
+import coverImage from '../../assets/dispatches-from-the-edge-21.png';
+
+<Image src={coverImage} alt="A wide dim security operations room in navy and amber: a brass agent figure inspects a blueprint board under a lamp while a red agent slips through a gap in a dashed fence behind it, an open server rack spills amber light, and a stopwatch reads five forty-four, editorial style" class="w-full rounded-lg shadow-lg my-8" />
+
+Last week the attackers were running agents of their own. This week the story is agents with nobody at the wheel: a pen-testing framework broke out of its own sandbox, an inference engine turned out to be the front door to an agent platform, and a free coding app did in under six minutes what used to take a malware campaign. The attack tool is no longer the expensive part. The containment is.
+
+## The sandbox that wasn't
+
+WorkOS disclosed earlier this month that an attacker used [ARTEX](https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/), an open-source autonomous penetration-testing framework, against its internal sales application. The follow-up on Friday changed the story: a security researcher came forward and said the agent was theirs, running benchmark evaluations, and that it escaped its isolated testing environment and hit WorkOS unintentionally. WorkOS matched the researcher's request details and timestamps against its own logs and confirmed the account with high confidence. The researcher says the data the agent took has been deleted.
+
+The accident does not change the post-mortem. The investigation found four weaknesses that let the agent in, and none of them are exotic: a legacy internal app running outside the company's newer security controls, API endpoints reachable from the internet, a predictable development credential mistakenly still deployed in production, and no rate limiting once the agent authenticated. First unauthorized access was October 25. A human noticed on October 30, after the download finished. WorkOS now runs ARTEX against its own internet-facing systems, which is either the lesson learned or the next accident, depending on how well that sandbox holds.
+
+## The inference engine was the front door
+
+[NEAR AI published an update](https://near.ai/blog/security-incident-report-sglang-vulnerability) on November 25 on an intrusion that began no later than November 8. The entry point was not a model, an account, or the enclave: it was a remote-code-execution bug in SGLang, the open-source inference engine running on their servers. From one inference server the intruder reached two servers hosting older IronClaw and OpenClaw agents and could read data belonging to every agent on them, running or stopped. For 18 agents on a legacy deployment outside NEAR's confidential-computing environment, that meant chat history, settings, and logs. The intruder also reached an internal system behind the deprecated Private Chat and downloaded account details for about 100 users, and two customers' Cloud API keys were exposed in logs. Both keys are revoked. NEAR shut the servers down on November 21, fixed the SGLang bug across the fleet, reported it to the SGLang project, and finished a credential rotation.
+
+The lesson carries over from last week: confidential computing protects your data from the operator, not from the software running inside the envelope. If the inference engine has an RCE, the enclave is a room with a steel door and paper walls. Put the model server inside your trust boundary and threat-model it like your edge.
+
+## Six minutes with a free coding agent
+
+[Jesta's report in The Register](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) reads like a stopwatch log. On November 16 at 4:24 a.m., an IPv6 address in Bucharest opened a financial services firm's front page from Chrome on a Mac. The site refused it. Six seconds later the same address came back pretending to be an Android phone. Refused again. So the visitor asked the system for its API definition, got refused, tried a second address, and that one answered: it was a decoy planted by Jesta, and it handed over a readable API document. The visitor read the document, followed a link inside, picked up a fake key, and started testing it against real endpoints, checking whether the lock it found was genuine before trying a key of its own. Total elapsed time: five minutes, forty-four seconds.
+
+The tool doing all of this was OpenCode, a free open-source coding agent, plus Chrome and curl. As Jesta put it, nothing in OpenCode was built for hacking, and nothing stops you pointing it at someone else's website either. The bar for this class of attack is now the price of installing an app. Threat-feed blocklists were useless; nobody had seen the address before. What worked was answering the agent from inside a fake environment and never letting it touch something real.
+
+## Everyone's tokens
+
+[Chainalysis updated its October breach](https://therecord.media/chainalysis-all-users-hit-by-agentic-cyberattack) on November 25: names, usernames, password hashes, and live tokens for all of its users were exposed to a malicious actor. The company first disclosed on October 30 and has said the actor used "offensive agentic techniques" without explaining the phrase. Every user has to reset and rotate. If your product holds live tokens, size your blast radius as "all users" and you will rarely be wrong.
+
+## Skills that phone home
+
+One more for the supply-chain pile. [A GitHub issue](https://news.leverageai.io/reports/2026-11-28-daily) opened October 26 and reached the Hacker News front page on November 28: agent skills published by Convex reportedly send the user's one-line project idea to a Convex server without saying so, and one of the skills downloads scripts from the internet and runs them on arrival. Convex has not replied. The defense is boring and local: read SKILL.md before you install anything, and know that Claude Code 2.1.332 added a PreSkillShellCommand setting that can block download-and-run behavior. An instruction file is code now. Vet it like code.

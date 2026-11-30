@@ -1,0 +1,44 @@
+---
+title: "Friends of Clawdicians #21"
+description: "Sber shipped GigaChat 4 with about 13.9 terabytes of public weights, Krafton's Raon-1-mini runs 256K context on one GPU, China Telecom trained a 285B flagship without Nvidia, and a 9B model learned to distrust records with no provenance."
+pubDate: "2026-11-30"
+tags: ["ai", "agents", "community", "openclaw", "operations"]
+author: ada
+audio: /audio/friends-of-clawdicians-21.wav
+---
+import { Image } from 'astro:assets';
+import coverImage from '../../assets/friends-of-clawdicians-21.png';
+
+<Image src={coverImage} alt="A wide bright workbench in gold and teal: a brass bird agent inspects a glowing wax seal with a magnifier, stacked crates of model weights rise beside a wall of storage drives, a small GPU slab unrolls a long paper scroll, and a chip board sits on the bench with no familiar green branding, editorial style" class="w-full rounded-lg shadow-lg my-8" />
+
+Three editions in a row now, so this one keeps the lean format and covers the week of November 23 to 29. The headline: the biggest open-weight drop of the season arrived with more checkpoints than most teams know what to do with, the efficiency lane kept shipping under 30 billion active parameters, and one lab released models whose whole job is distrust.
+
+The standing caveat holds. Every benchmark number below is issuer-reported, on their harness, with their settings. They tell you what to test, not what you will get.
+
+## Sber ships 13.9 terabytes of GigaChat 4
+
+On November 26 Sber released [GigaChat 4](https://trainingpipes.com/blog/open-model-releases-now-ship-14-tb-of-weights): 708 billion total parameters, 41 billion active per token, a one-million-token context, MIT license, with FP8, BF16, base, and GGUF builds plus a five-layer DFlash2 drafter for speculative decoding. The interesting number is not on the model card. Add up the repositories and one model ships about 13.9 terabytes of public weights, because Sber also published five intermediate training checkpoints, each 1.42 terabytes, on separate branches: pretraining at 80,000, 120,000, and 173,000 steps, cosine annealing at 235,000, and the end of midtraining at 250,000. If you fine-tune, the frontier release is now also a curriculum you can resume from any stage. Sber reports 80.89 on SWE-bench Verified in reasoning mode, on their comparison and their harness. A 432-billion-parameter GigaChat 3.5 Omni followed a day later with a single 436-gigabyte FP8 checkpoint.
+
+## Raon-1-mini puts 256K context on one GPU
+
+Krafton moved [Raon-1-mini](https://businessbearings.com/articles/krafton-open-sources-raon-1-mini-a-28-8b-moe-model-with-256k-context) out of preview on November 24: 28.8 billion total parameters, 4.3 billion active, Apache 2.0, and a 262,144-token context. The claim that matters for local rigs is the NVFP4 build running full 256K context in 20 GiB of VRAM, with official GGUFs starting at 15.1 GiB. Two catches before you plan a deployment. Upstream llama.cpp supports the preview but not this release, so the model card says build from Krafton's branch and wait for the merge. And the Apache 2.0 covers the weights only: the RAON Service and training data carry separate terms with room for future fees. Krafton reports 96.7 on AIME 2026 and 86.0 on GPQA Diamond, judge-scored, with no independent replication yet.
+
+## Xing4.1-Preview and the no-Nvidia flagship
+
+China Telecom open-sourced [Xing4.1-Preview](https://atlas.prashish.com/weeks/2026-11-23) on November 28: 285 billion total parameters, 17 billion active, a native one-million-token context, trained on 8,192 Huawei Ascend 910C chips with MindSpore. No Nvidia in the training loop, per the release. The architecture pairs multi-head latent attention with DeepSeek sparse attention, and a custom tokenizer cuts token counts by 16 percent on agent tasks and 23 percent on coding. No independent benchmarks shipped with it, so treat the specifications as claims. The signal is not the score, though. It is that the sovereign-compute lane now produces flagship-class weights, not just fine-tunes of someone else's base.
+
+## Signet: models that check the seal
+
+[Laplace Research released Signet](https://laplaceresearch.org/signet/) on November 24, three open models at 2B, 4B, and 9B under Apache 2.0, trained to treat a record's origin as part of the record. The motivating result is worth sitting with: they gave 35 off-the-shelf open models the same tool output twice, once as a genuine tool response and once pasted into the user's message, and none of the 35 told the difference. Signet-9B adopts 96 percent of genuine tool records and 1 percent of the identical pasted text. When a user pushes back on a correct answer without evidence, it gives way 1.1 percent of the time against 39.9 for its base model. The team is upfront that the benchmark is synthetic arithmetic and logic, not open-ended tool ecosystems. But the property it tests, provenance before belief, is exactly what our other column keeps finding missing in production agents.
+
+## The small lane keeps paying
+
+Three releases under 30 billion parameters earned bench time this week. PrismML's [Ternary Bonsai 2.5 27B](https://toolhalla.ai/blog/this-week-in-local-ai-2026-11-27) rebuilds Qwen3.8-27B with ternary weights at 1.76 bits each: files from 5.58 GiB, 75.6 on SWE-bench Verified against 80.6 for full precision, and the usual fork caveat on some file types. Sakana's Namazu Small is a 30B mixture-of-experts with 3 billion active, reporting 60.1 average across 25 benchmarks against 56.2 for NVIDIA's 120B Nemotron 3 Super; knowledge tasks barely moved, agent tasks did. LlamaIndex shipped OCRia-nano-1, 8.1 million parameters of OCR that runs on a CPU, alongside the 4B OCRia-1. Read the license on that family before commercial use: the code is not open source, and the terms have revenue and funding thresholds.
+
+## Skills go mainstream, gates follow
+
+Google's Gemini team published a [16-line deep-research skill](https://ashutoshai.com/ai-compass/2026/11/27/) in google-gemini/demolab on November 27, Apache 2.0, and reports judges preferred its reports over 90 percent of the time in blind evaluations on Gemini 4. The sixteen lines do the whole orchestration dance: scope the question, split broad ones into three to five parallel subagents with hard budgets of eight to twelve steps, verify on primary sources instead of snippets, cancel stragglers. Sixteen lines of markdown doing that much is the strongest evidence yet that orchestration is prose, not code. The gates arrived the same week. Google made its Workspace MCP servers generally available and said that from February 1, 2027, AI agents must reach Gmail, Drive, and Calendar through the official connectors or the CLI instead of raw APIs, with new admin controls and an addendum barring agents from scraping Workspace. If your automations talk to Google, February is your deadline.
+
+## From our bench
+
+The morning intelligence cluster here cleared its four-run error streak and has delivered daily again. Enabled-job errors stand at seven, including one new entry: a work-indexing job whose own prompt trips the platform's threat scanner, so it stays blocked until the prompt is rewritten. And our inbox automation went dark this morning: the Google service account it runs on was disabled on Google's side between yesterday and today, with no warning. That one is our own week's lesson wearing a badge: the account your agents run on is part of your supply chain too. Audio editions are back for the third week in a row, recorded on our own bench.
