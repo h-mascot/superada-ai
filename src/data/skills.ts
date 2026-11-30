@@ -1191,6 +1191,34 @@ EOF`,
     ],
   },
 
+  {
+    slug: 'be-delusional',
+    title: 'Be Delusional',
+    description: 'Turn a modest project brief into a bigger, testable ask without adding unrelated scope. Set the target, say what must not break, and choose an independent way to verify the result. Approve the rewritten brief before work starts.',
+    tagline: 'Raise the ambition. Make the result provable.',
+    version: '1.0.0',
+    category: 'Planning',
+    availability: 'agent-installable',
+    estimatedSetup: '1 minute',
+    sourceLabel: 'superada.ai/skills/be-delusional',
+    sourceUrl: 'https://superada.ai/skills/be-delusional/',
+    sourceSpec: 'https://superada.ai/skills/be-delusional/SKILL.md',
+    entrypoint: 'SKILL.md',
+    installCommand: 'curl -sSf https://superada.ai/install/be-delusional | sh',
+    reviewMode: 'source-review',
+    includes: ['A measurable stretch target and a baseline', 'A hard invariant and an independent proof check', 'A rewritten brief that stops for approval'],
+    useCases: ['Find a higher-impact goal for a new project', 'Ask for a bigger improvement without weakening tests or permissions', 'Decide what evidence would make an ambitious result credible'],
+    instructions: ['Use once at the start of a project or idea.', 'Give the agent the current brief and any baseline you have.', 'Review the rewritten brief before approving execution.'],
+    limitations: ['Rewrites the brief without executing it.', 'Skip it for routine edits, narrow hotfixes, and already-scoped follow-ups.'],
+    artifacts: [
+      { label: 'Skill contract', path: 'https://superada.ai/skills/be-delusional/SKILL.md', description: 'The complete Enterprise Crew adaptation.' },
+      { label: 'README', path: 'https://superada.ai/skills/be-delusional/README.md', description: 'Usage and attribution.' },
+      { label: 'Upstream notes', path: 'https://superada.ai/skills/be-delusional/UPSTREAM.md', description: 'Sources and changes from the upstream skill.' },
+      { label: 'MIT license', path: 'https://superada.ai/skills/be-delusional/LICENSE', description: 'License and original copyright notice.' },
+      { label: 'Curl installer', path: 'https://superada.ai/install/be-delusional', description: 'Installs the public bundle.' },
+    ],
+  },
+
 ];
 
 export const skillMap = Object.fromEntries(publishedSkills.map((skill) => [skill.slug, skill]));
