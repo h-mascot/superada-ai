@@ -82,6 +82,14 @@ const moreSkills = neighbours(sorted, sorted.findIndex((entry) => entry.href ===
       <p>{skill.description}</p>
     </CatalogPanel>
 
+    {skill.credit && (
+      <CatalogPanel id="credit" eyebrow="Credit" title="Credit and license">
+        <p>{skill.credit.summary}</p>
+        <CatalogFields items={skill.credit.links.map((link) => ({ label: link.label, value: link.value, href: link.href, mono: true }))} />
+        <CatalogCode label={skill.credit.licenseLabel} code={skill.credit.licenseText} wrap={false} />
+      </CatalogPanel>
+    )}
+
     {clawhubLink && (
       <CatalogPanel id="clawhub" eyebrow="ClawHub download" title="Install from ClawHub" tone="accent">
         <a slot="action" class="ds-btn cat-panel-btn" href={clawhubLink}>Open on ClawHub <span aria-hidden="true">→</span></a>

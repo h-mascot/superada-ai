@@ -9,6 +9,13 @@ export type SkillConfigExample = {
   code: string;
 };
 
+export type SkillCredit = {
+  summary: string;
+  links: { label: string; value: string; href: string }[];
+  licenseLabel: string;
+  licenseText: string;
+};
+
 export type SkillRecord = {
   slug: string;
   title: string;
@@ -35,6 +42,7 @@ export type SkillRecord = {
   configExamples?: SkillConfigExample[];
   version?: string;
   versions?: { v: string; date: string; note: string }[];
+  credit?: SkillCredit;
 };
 
 export const publishedSkills: SkillRecord[] = [
@@ -1189,6 +1197,64 @@ EOF`,
       { label: 'README', path: 'https://superada.ai/skills/unslop/README.md', description: 'Public overview with install notes.' },
       { label: 'Curl installer', path: 'https://superada.ai/install/unslop', description: 'Installs the bundle into an agent skills directory.' },
     ],
+  },
+
+
+  {
+    slug: 'be-delusional',
+    title: 'Be Delusional',
+    description: "Turn a tame, incremental ask into an order-of-magnitude brief that still has to pass a real check. It names the modest ceiling in the request, picks the ambition type and the lever, pairs the stretch target with a hard invariant and an outside proof bar, then rewrites the brief and stops for approval. Adapted from Dan McAteer's MIT-licensed skill.",
+    tagline: 'Delusional target, ironclad invariant, outside proof.',
+    category: 'Planning',
+    availability: 'agent-installable',
+    estimatedSetup: '1 minute',
+    sourceLabel: 'superada.ai/skills/be-delusional',
+    sourceUrl: 'https://superada.ai/skills/be-delusional/',
+    sourceSpec: 'https://superada.ai/skills/be-delusional/SKILL.md',
+    entrypoint: 'SKILL.md',
+    installCommand: 'curl -sSf https://superada.ai/install/be-delusional | sh',
+    reviewMode: 'source-review',
+    includes: ['Seven questions before the rewrite: tame ceiling, ambition type, lever, hard invariant, proof bar, access and run shape', 'Four ambition types: order of magnitude, altitude, depth and range', 'Four levers: 10x-100x leap, radical subtraction, total systematisation, exhaustive proof or counterexample', 'Protected surfaces: never delete or weaken tests, auth or permission checks, migrations or data, and never edit the proof bar', 'Asked-versus-got reporting against a measured baseline'],
+    useCases: ['Rewrite a "make it a bit faster" prompt into a measured 10x or 100x brief', 'Plan a deletion or simplification push that keeps every required behaviour', 'Turn a one-off fix into a standing outcome with an outside judge', 'Start a new project from the full end-state instead of a watered-down v1'],
+    instructions: ['Install the skill from the SuperAda installer.', 'Run /be-delusional followed by the task, or use it at the start of a new project.', 'Ground the ask in a real baseline: the relevant files, benchmarks, tests, git history or current business number.', 'Answer the seven questions briefly, then review the single fenced rewrite.', 'Approve the rewrite before any agent runs it. The skill stops and waits.'],
+    limitations: ['Writes a brief. It does not run the work, and execution waits for your approval.', 'Stretch targets are targets, not results. The run must report what it actually got against the baseline.', 'Deletion and speed jobs run on branches only and deploy nothing before approval.', 'These runs burn tokens. Save them for a few chosen bets per project.'],
+    artifacts: [
+      { label: 'Skill contract', path: 'https://superada.ai/skills/be-delusional/SKILL.md', description: 'Rules, the seven steps and the rewrite contract.' },
+      { label: 'README', path: 'https://superada.ai/skills/be-delusional/README.md', description: 'Public overview with attribution and install notes.' },
+      { label: 'License', path: 'https://superada.ai/skills/be-delusional/LICENSE', description: 'The original MIT notice from Dan McAteer.' },
+      { label: 'Curl installer', path: 'https://superada.ai/install/be-delusional', description: 'Installs the bundle with its license file.' },
+    ],
+    credit: {
+      summary: "Adapted from Dan McAteer's (@daniel_mac8) be-delusional skill, which was inspired by Lauren Tan's (@poteto) post. This version adds protected surfaces, branch-only runs, real-number reporting, an outside proof bar and an approval gate, plus the altitude, depth and range ideas from Felix Rieseberg's essay on ambition.",
+      links: [
+        { label: 'Original skill', value: 'github.com/DannyMac180/skills', href: 'https://github.com/DannyMac180/skills/tree/main/be-delusional' },
+        { label: 'Announcement', value: 'x.com/daniel_mac8', href: 'https://x.com/daniel_mac8/status/2126853908005876195' },
+        { label: 'Inspired by', value: 'x.com/poteto', href: 'https://x.com/poteto/status/2126754224843473374' },
+        { label: 'Essay', value: 'felixrieseberg.com', href: 'https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/' },
+      ],
+      licenseLabel: 'MIT License (original notice)',
+      licenseText: `MIT License
+
+Copyright (c) 2026 Dan McAteer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`,
+    },
   },
 
 ];

@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+TARGET_DIR="${1:-${AGENT_SKILLS_DIR:-./skills}}/be-delusional"
+mkdir -p "$TARGET_DIR"
+base="https://superada.ai/skills/be-delusional"
+for path in   "SKILL.md" \
+  "README.md" \
+  "LICENSE"; do
+  mkdir -p "$TARGET_DIR/$(dirname "$path")"
+  curl -fsSL "$base/$path" -o "$TARGET_DIR/$path"
+done
+printf 'Installed be-delusional to %s\n' "$TARGET_DIR"
