@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import { publishedSkills } from '../../data/skills';
 import { publishedPlugins } from '../../data/plugins';
 import { BENCHY_URL } from '../../data/siteNav';
+import { countBy } from '../../lib/catalog';
 import PageHero from '../PageHero.astro';
+import SkillCard from '../skills/SkillCard.astro';
 
 interface ResourceItem {
 	title: string;
@@ -66,13 +68,30 @@ const workflowItems: ResourceItem[] = workflowEntries.map((workflow) => ({
 	copy: workflow.data.summary,
 }));
 
-const skillItems: ResourceItem[] = publishedSkills.map((skill) => ({
+const decodeEntities = (text: string) =>
+	text
+		.replace(/&rsquo;|&lsquo;/g, '’')
+		.replace(/&ldquo;|&rdquo;/g, '”')
+		.replace(/&mdash;/g, '—')
+		.replace(/&ndash;/g, '–')
+		.replace(/&amp;/g, '&');
+
+const sortedSkills = [...publishedSkills].sort((a, b) => a.title.localeCompare(b.title));
+const skillsByCategory = [...countBy(sortedSkills, (skill) => skill.category)].sort(
+	(a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+);
+const skillPills = [
+	{ value: 'All', count: sortedSkills.length },
+	...skillsByCategory.map(([value, count]) => ({ value, count })),
+];
+
+const skillItems: ResourceItem[] = sortedSkills.map((skill) => ({
 	title: skill.title,
 	icon: 'spark',
 	meta: `${skill.category} · ${skill.estimatedSetup}`,
 	status: skill.availability === 'agent-installable' ? 'INSTALLABLE' : 'MANUAL',
 	href: `/skills/${skill.slug}/`,
-	copy: skill.description,
+	copy: decodeEntities(skill.description),
 }));
 
 const pluginItems: ResourceItem[] = publishedPlugins.map((plugin) => ({
@@ -334,7 +353,28 @@ const heroCount = mode === 'overview' ? totalItems : mode === 'mascots' ? mascot
 				</section>
 			)}
 
-			{category && mode !== 'overview' && mode !== 'mascots' && (
+			{mode === 'skills' && (
+				<section class="ra-skills" aria-label="Skills catalog">
+					<div class="ra-skills-head" data-ra-skill-filter>
+						<div class="ra-skills-pills" role="group" aria-label="Filter skills by category">
+							{skillPills.map((pill, index) => (
+								<button type="button" class="ra-skill-pill" data-ra-skill-category={pill.value} aria-pressed={index === 0 ? 'true' : 'false'}>
+									{pill.value} <span class="ra-skill-pill-count">{pill.count}</span>
+								</button>
+							))}
+						</div>
+						<div class="ra-skills-meta">
+							<span class="ra-skills-count" data-ra-skill-count aria-live="polite">{sortedSkills.length} skills</span>
+							<a class="ra-skills-all" href="/skills/">Full-width view <span aria-hidden="true">→</span></a>
+						</div>
+					</div>
+					<div class="ra-skill-grid" id="ra-skill-grid">
+						{sortedSkills.map((skill) => <SkillCard skill={skill} />)}
+					</div>
+				</section>
+			)}
+
+			{category && mode !== 'overview' && mode !== 'mascots' && mode !== 'skills' && (
 				<div class="ra-grid ra-grid--list" data-resource-grid>
 					{category.items.map((item) => (
 						<a class="ds-card resource-card" href={item.href} data-title={item.title.toLowerCase()} data-copy={item.copy.toLowerCase()} target={isExternal(item.href) ? '_blank' : undefined} rel={isExternal(item.href) ? 'noopener noreferrer' : undefined}>
@@ -381,6 +421,37 @@ const heroCount = mode === 'overview' ? totalItems : mode === 'mascots' ? mascot
 				chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
 				apply();
 			}));
+		}
+
+		const skillFilter = document.querySelector('[data-ra-skill-filter]');
+		const skillGrid = document.getElementById('ra-skill-grid');
+		if (skillFilter && skillGrid) {
+			const pills = [...skillFilter.querySelectorAll('[data-ra-skill-category]')];
+			const cards = [...skillGrid.children].filter((el) => el.hasAttribute('data-category'));
+			const skillCount = skillFilter.querySelector('[data-ra-skill-count]');
+			const applySkillFilter = (cat) => {
+				let shown = 0;
+				pills.forEach((pill) => pill.setAttribute('aria-pressed', String(pill.dataset.raSkillCategory === cat)));
+				cards.forEach((card) => {
+					const hit = cat === 'All' || card.dataset.category === cat;
+					card.hidden = !hit;
+					if (hit) shown += 1;
+				});
+				if (skillCount) {
+					const noun = shown === 1 ? 'skill' : 'skills';
+					skillCount.textContent = cat === 'All' ? `${shown} ${noun}` : `${shown} ${noun} in ${cat}`;
+				}
+			};
+			pills.forEach((pill) => pill.addEventListener('click', () => {
+				const cat = pill.dataset.raSkillCategory || 'All';
+				applySkillFilter(cat);
+				const url = new URL(location.href);
+				if (cat === 'All') url.searchParams.delete('category');
+				else url.searchParams.set('category', cat);
+				history.replaceState(history.state, '', url);
+			}));
+			const requested = new URLSearchParams(location.search).get('category');
+			if (requested && pills.some((pill) => pill.dataset.raSkillCategory === requested)) applySkillFilter(requested);
 		}
 
 		document.querySelectorAll('[data-copy-command]').forEach((button) => {
@@ -439,6 +510,20 @@ const heroCount = mode === 'overview' ? totalItems : mode === 'mascots' ? mascot
 	.ra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
 	.ra-grid[hidden] { display: none; }
 	.ra-grid--list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+	.ra-skills { display: grid; gap: 20px; }
+	.ra-skills-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+	.ra-skills-pills { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+	.ra-skill-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--text-soft); font-family: inherit; font-size: 13px; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .3s var(--ease-spring, ease); }
+	.ra-skill-pill-count { color: var(--muted); font: 650 11px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+	.ra-skill-pill:hover { color: var(--text); border-color: var(--border-strong); }
+	.ra-skill-pill:active { transform: scale(.96); }
+	.ra-skill-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.ra-skill-pill[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+	.ra-skill-pill[aria-pressed="true"] .ra-skill-pill-count { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
+	.ra-skills-meta { display: inline-flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+	.ra-skills-count { color: var(--muted); font: 650 12px/1 var(--font-mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.ra-skills-all { color: var(--accent); font-size: 11.5px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+	.ra-skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px; }
 	.ra-grid .resource-card h3 { font-size: 21px; }
 	.ra-grid .ds-card-foot { justify-content: space-between; font-size: 12px; }
 	.ra-empty { padding: 34px; border-radius: var(--radius-lg); border: 1px dashed var(--border); color: var(--muted); text-align: center; }
@@ -497,7 +582,13 @@ const heroCount = mode === 'overview' ? totalItems : mode === 'mascots' ? mascot
 		.ra-grid--list { grid-template-columns: 1fr; }
 		.ra-grid--list .resource-card p { -webkit-line-clamp: unset; display: block; }
 		.ra-grid--list .ds-card-foot, .ra-grid--list .ds-badge { display: flex; }
+		.ra-skill-grid { grid-template-columns: 1fr; gap: 18px; }
+		.ra-skill-pill { min-height: 40px; }
 		.ra-stats { display: flex; flex-wrap: wrap; gap: 18px 26px; }
 		.ra-stats .ds-stat b { font-size: 34px; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ra-skill-pill { transition: none; }
+		.ra-skill-pill:active { transform: none; }
 	}
 </style>

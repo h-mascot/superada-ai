@@ -1,28 +1,13 @@
 ---
-import PageHero from '../../components/PageHero.astro';
-import CatalogCard from '../../components/catalog/CatalogCard.astro';
 import CatalogCrossBand from '../../components/catalog/CatalogCrossBand.astro';
-import CatalogFilterBar from '../../components/catalog/CatalogFilterBar.astro';
-import CatalogHeroMeta from '../../components/catalog/CatalogHeroMeta.astro';
-import CatalogStats from '../../components/catalog/CatalogStats.astro';
+import SkillCard from '../../components/skills/SkillCard.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { publishedSkills } from '../../data/skills';
-import { catalogs, clawhubLinkFor, countBy } from '../../lib/catalog';
+import { catalogs, countBy } from '../../lib/catalog';
 
 const skills = [...publishedSkills].sort((a, b) => a.title.localeCompare(b.title));
-const availabilityLabel = {
-  'agent-installable': 'Agent-installable',
-  manual: 'Manual setup',
-} as const;
-const availabilityTone = {
-  'agent-installable': 'live',
-  manual: 'accent',
-} as const;
-
-const byAvailability = countBy(skills, (skill) => skill.availability);
 const byCategory = [...countBy(skills, (skill) => skill.category)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-const chips = [{ value: 'All', label: 'All', count: skills.length }, ...byCategory.map(([category, count]) => ({ value: category, label: category, count }))];
-const onClawhub = skills.filter((skill) => clawhubLinkFor(skill)).length;
+const pills = [{ value: 'All', count: skills.length }, ...byCategory.map(([value, count]) => ({ value, count }))];
 const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/skills/');
 ---
 
@@ -30,73 +15,119 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/skills/');
   title="Skills — SuperAda"
   description="Public Enterprise Crew skills with source links, install contracts, and honest installability labels."
 >
-  <PageHero
-    eyebrow="Skills"
-    title="Public skill pages"
-    lede="These pages point at the real public skill sources. If a skill is agent-installable, the page shows the exact source spec and install command. If it is not, the page says so plainly instead of bluffing."
-    id="skills-title"
-  >
-    <Fragment slot="title">Public <em>skill</em> pages</Fragment>
-    <CatalogHeroMeta>
-      <a class="ds-btn" href="#catalog">Browse {skills.length} skills <span aria-hidden="true">↓</span></a>
-      {otherCatalogs.map((catalog) => <a class="ds-btn ds-btn--ghost" href={catalog.href}>{catalog.title}</a>)}
-    </CatalogHeroMeta>
-    <CatalogStats
-      slot="aside"
-      label="Skills at a glance"
-      items={[
-        { value: skills.length, label: 'Skills' },
-        { value: byAvailability.get('agent-installable') ?? 0, label: 'Agent-installable', tone: 'live' },
-        { value: byAvailability.get('manual') ?? 0, label: 'Manual setup', tone: 'accent' },
-        { value: onClawhub, label: 'On ClawHub' },
-      ]}
-      caption={`${byCategory.length} categories, from ${byCategory.slice(0, 3).map(([category]) => category.toLowerCase()).join(', ')} and more.`}
-    />
-  </PageHero>
-
-  <section class="ds-shell cat-catalog" id="catalog" aria-labelledby="catalog-title">
-    <div class="ds-section-head cat-catalog-head">
-      <div>
-        <h2 class="ds-h2" id="catalog-title">All skills</h2>
-        <p>Send the detail page URL to an agent if you want it to read the install contract first.</p>
-      </div>
+  <header class="ds-shell sk-hero">
+    <div class="sk-hero-copy">
+      <span class="ds-eyebrow">Skills</span>
+      <h1 class="sk-hero-title" id="skills-title">Public <em>skills</em></h1>
+      <p class="ds-lede">Each skill is a ready-to-inspect agent workflow, published with its real source link and install contract. Open one to see what it does, how to install it, and whether an agent can install it for you.</p>
+      <nav class="sk-hero-links" aria-label="Other catalogs">
+        {otherCatalogs.map((catalog) => <a href={catalog.href}>{catalog.title} <span aria-hidden="true">→</span></a>)}
+      </nav>
     </div>
+    <figure class="sk-hero-art" aria-hidden="true">
+      <img src="/images/skills/hero-skills.webp" width="1200" height="800" alt="" loading="eager" fetchpriority="high" decoding="sync" />
+    </figure>
+  </header>
 
-    <CatalogFilterBar label="Filter skills by category" chips={chips} target="#skill-grid" noun={['skill', 'skills']}>
-      <div class="ds-grid cat-grid" id="skill-grid">
-        {skills.map((skill) => (
-          <CatalogCard
-            href={`/skills/${skill.slug}/`}
-            title={skill.title}
-            tagline={skill.tagline}
-            summary={skill.description}
-            badges={[
-              { label: availabilityLabel[skill.availability], tone: availabilityTone[skill.availability] },
-              { label: skill.category, tone: 'plain' },
-            ]}
-            facts={[
-              { label: 'Source', value: skill.sourceLabel, href: skill.sourceUrl },
-              { label: 'Installability', value: skill.availability === 'agent-installable' ? 'Installable by agent from source spec' : 'Manual repo/script setup only right now' },
-            ]}
-            command={skill.installCommand}
-            commandFallback="No first-class <code>openclaw skills install</code> contract is published for this one yet."
-            meta={[skill.estimatedSetup]}
-            cta="View skill"
-            attrs={{ 'data-category': skill.category, 'data-title': skill.title.toLowerCase() }}
-          />
+  <section class="ds-shell sk-catalog" id="catalog" aria-labelledby="catalog-title">
+    <h2 class="sr-only" id="catalog-title">All skills</h2>
+
+    <div class="sk-filter" data-sk-filter data-no-reveal>
+      <div class="sk-pills" role="group" aria-label="Filter skills by category">
+        {pills.map((pill, index) => (
+          <button type="button" class="sk-pill" data-category={pill.value} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {pill.value} <span class="sk-pill-count">{pill.count}</span>
+          </button>
         ))}
       </div>
-    </CatalogFilterBar>
+      <p class="sk-count" data-sk-count aria-live="polite">{skills.length} skills</p>
+    </div>
+
+    <div class="sk-grid" id="skill-grid">
+      {skills.map((skill) => <SkillCard skill={skill} />)}
+    </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('[data-sk-filter]:not([data-ready])');
+      const grid = document.getElementById('skill-grid');
+      if (!bar || !grid) return;
+      bar.dataset.ready = '';
+      const pills = [...bar.querySelectorAll('[data-category]')];
+      const cards = [...grid.children].filter((el) => el.hasAttribute('data-category'));
+      const count = bar.querySelector('[data-sk-count]');
+
+      const apply = (category) => {
+        let shown = 0;
+        pills.forEach((pill) => pill.setAttribute('aria-pressed', String(pill.dataset.category === category)));
+        cards.forEach((card) => {
+          const hit = category === 'All' || card.dataset.category === category;
+          card.hidden = !hit;
+          if (hit) shown++;
+        });
+        const noun = shown === 1 ? 'skill' : 'skills';
+        count.textContent = category === 'All' ? `${shown} ${noun}` : `${shown} ${noun} in ${category}`;
+      };
+
+      pills.forEach((pill) => pill.addEventListener('click', () => {
+        const category = pill.dataset.category;
+        apply(category);
+        const url = new URL(location.href);
+        if (category === 'All') url.searchParams.delete('category');
+        else url.searchParams.set('category', category);
+        history.replaceState(history.state, '', url);
+      }));
+
+      const requested = new URLSearchParams(location.search).get('category');
+      if (requested && pills.some((pill) => pill.dataset.category === requested)) apply(requested);
+    })();
+  </script>
 
   <CatalogCrossBand current="/skills/" title="Need more than one skill?" copy="Workflows bundle skills into repeatable operator routines. Plugins hook the live runtime itself." />
 </SiteLayout>
 
 <style>
-  .cat-catalog { scroll-margin-top: var(--chrome-top); }
-  .cat-catalog-head p { margin-top: 10px; color: var(--muted); font-size: 15px; }
-  .cat-grid { --min: 340px; gap: 18px; }
-  @media (max-width: 760px) {
-    .cat-grid { gap: 12px; }
+  .sk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 5vw, 72px); padding-top: clamp(36px, 5.5vw, 84px); padding-bottom: clamp(28px, 4vw, 56px); }
+  .sk-hero-copy { display: grid; gap: 20px; justify-items: start; }
+  .sk-hero-title { font: 500 clamp(46px, 6.4vw, 88px)/.94 var(--font-display); letter-spacing: -.06em; color: var(--text); text-wrap: balance; }
+  .sk-hero-title em { font-style: normal; color: var(--accent); }
+  .sk-hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 4px; }
+  .sk-hero-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text-soft); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid transparent; transition: color .2s ease; }
+  .sk-hero-links a span { transition: transform .35s var(--ease-spring, ease); }
+  .sk-hero-links a:hover { color: var(--accent); }
+  .sk-hero-links a:hover span { transform: translateX(3px); }
+  .sk-hero-art { margin: 0; display: grid; place-items: center; }
+  .sk-hero-art img { display: block; width: 100%; max-width: 640px; height: auto; filter: drop-shadow(0 26px 30px rgba(70, 45, 20, .16)) drop-shadow(0 4px 6px rgba(70, 45, 20, .08)); }
+  :global(html[data-theme="current"]) .sk-hero-art img, :global(html[data-theme="neon"]) .sk-hero-art img { filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .55)) drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+
+  .sk-catalog { scroll-margin-top: var(--chrome-top); }
+  .sk-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+  .sk-pills { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .sk-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--text-soft); font-family: inherit; font-size: 13.5px; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .3s var(--ease-spring, ease); }
+  .sk-pill-count { color: var(--muted); font: 650 11.5px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .sk-pill:hover { color: var(--text); border-color: var(--border-strong); }
+  .sk-pill:active { transform: scale(.96); }
+  .sk-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sk-pill[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .sk-pill[aria-pressed="true"] .sk-pill-count { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
+  .sk-count { color: var(--muted); font: 650 12px/1 var(--font-mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .sk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @media (min-width: 640px) { .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .sk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+
+  @media (max-width: 860px) {
+    .sk-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 24px; }
+    .sk-hero-art { order: -1; }
+    .sk-hero-art img { max-width: min(100%, 520px); }
+  }
+  @media (max-width: 640px) {
+    .sk-hero-title { font-size: clamp(44px, 13vw, 60px); }
+    .sk-pill { min-height: 42px; padding: 0 14px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-pill, .sk-hero-links a span { transition: none; }
+    .sk-pill:active, .sk-hero-links a:hover span { transform: none; }
   }
 </style>

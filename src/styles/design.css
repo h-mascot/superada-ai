@@ -239,5 +239,32 @@ a.ds-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, 
 	.prose blockquote { font-size: 1.1em; }
 }
 
+/* ---------- Skill category tints (consumed as var(--tint)) ---------- */
+
+[data-tint="clay"] { --tint: #c9832f; }
+[data-tint="terracotta"] { --tint: #c4573a; }
+[data-tint="plum"] { --tint: #a24f78; }
+[data-tint="lake"] { --tint: #2f8486; }
+[data-tint="moss"] { --tint: #66843f; }
+[data-tint="sky"] { --tint: #4f78a3; }
+[data-tint="sand"] { --tint: #bf9439; }
+[data-tint="brass"] { --tint: #8a7848; }
+html[data-theme="current"] [data-tint="clay"] { --tint: #e3a052; }
+html[data-theme="current"] [data-tint="terracotta"] { --tint: #e27a58; }
+html[data-theme="current"] [data-tint="plum"] { --tint: #cf7fa4; }
+html[data-theme="current"] [data-tint="lake"] { --tint: #5fb3ae; }
+html[data-theme="current"] [data-tint="moss"] { --tint: #9bb86c; }
+html[data-theme="current"] [data-tint="sky"] { --tint: #86a9d2; }
+html[data-theme="current"] [data-tint="sand"] { --tint: #dcbb68; }
+html[data-theme="current"] [data-tint="brass"] { --tint: #bfa874; }
+html[data-theme="neon"] [data-tint="clay"] { --tint: #ffb24d; }
+html[data-theme="neon"] [data-tint="terracotta"] { --tint: #ff7a5c; }
+html[data-theme="neon"] [data-tint="plum"] { --tint: #ff6fa3; }
+html[data-theme="neon"] [data-tint="lake"] { --tint: #20f0e6; }
+html[data-theme="neon"] [data-tint="moss"] { --tint: #8ff27a; }
+html[data-theme="neon"] [data-tint="sky"] { --tint: #6fa8ff; }
+html[data-theme="neon"] [data-tint="sand"] { --tint: #f2d45c; }
+html[data-theme="neon"] [data-tint="brass"] { --tint: #c9b27e; }
+
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 html[data-theme="light"] .ds-code { background: color-mix(in srgb, var(--panel-soft) 70%, var(--bg)); }

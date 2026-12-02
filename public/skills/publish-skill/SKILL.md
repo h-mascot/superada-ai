@@ -89,15 +89,19 @@ Use the SuperAda skill section, not workflow packs.
    - `title`
    - `description`
    - `tagline`
-   - category
+   - category (must match a `skillTint` key in `src/data/skills.ts`)
    - source URLs
    - ClawHub slug/URL when available
    - install command
    - artifact links
 3. Add or update `public/install/<slug>` if the site uses curl installers for this skill.
-4. Run the writing humanizer on public prose.
-5. Run `npm run build`.
-6. Push and poll production until `/skills/<slug>/`, `/resources/skills/`, and direct artifact URLs return 200 with markers.
+4. Generate an **original** `660×440` transparent `.webp` thumbnail at `public/images/skills/<slug>.webp` following the art-direction bible in `AGENTS.md` (never copy external assets):
+   - Generate a clean 3:2 tactile matte miniature illustration on a pure flat `#FFFFFF` background (no shadows, no text).
+   - Cut out and package it with `python3 scripts/prepare-skill-thumbnail.py <raw-image> <slug> --qa-out /tmp/<slug>-qa.png`.
+   - Visually inspect `/tmp/<slug>-qa.png` on both light and dark card backgrounds before building; tune `--min-lum`, `--max-chroma`, or `--hole x,y` if any halo or enclosed gap remains.
+5. Run the writing humanizer on public prose.
+6. Run `npm run build` (which validates `validate:skills`, `validate:voice`, `validate:timeline`, and builds Astro) and `npm run test:developer-discoverability`.
+7. Push and poll production until `/skills/<slug>/`, `/skills/`, `/resources/skills/`, `/images/skills/<slug>.webp`, and direct artifact URLs return 200 with markers.
 
 Use a clean worktree when `<HOME>/Code/superada-ai` is dirty or conflicted.
 
@@ -148,6 +152,7 @@ Include:
 5. **Printing tokens while debugging ClawHub auth.** Never print API tokens; use `clawhub whoami` metadata only.
 6. **Adding skills directly to the ClawHub repo.** ClawHub repo policy says skills must be uploaded through the CLI, not committed into repo content.
 7. **Leaving private EC paths in public examples.** Replace them with placeholders or mark them explicitly as local EC operator context.
+8. **Shipping a skill without a thumbnail.** `npm run build` fails `validate:skills` if `public/images/skills/<slug>.webp` is missing; never copy external illustrations (such as from `gbrain.io`).
 
 ## Verification checklist
 
@@ -155,6 +160,7 @@ Include:
 - [ ] Sanitizer report has zero blockers.
 - [ ] Public bundle contains `SKILL.md` and references/scripts needed to run.
 - [ ] GitHub source copy pushed and URL verified.
+- [ ] Original skill thumbnail generated at `public/images/skills/<slug>.webp` and visually checked on light + dark surfaces.
 - [ ] SuperAda page/assets built locally and verified live.
 - [ ] ClawHub publish completed or exact auth blocker reported.
 - [ ] Receipt written under operator output.

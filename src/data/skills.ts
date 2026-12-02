@@ -35,6 +35,21 @@ export type SkillRecord = {
   configExamples?: SkillConfigExample[];
   version?: string;
   versions?: { v: string; date: string; note: string }[];
+  thumbnail?: string;
+};
+
+export const skillThumbnailFor = (skill: Pick<SkillRecord, 'slug' | 'thumbnail'>) => skill.thumbnail ?? `/images/skills/${skill.slug}.webp`;
+
+/** Maps each category to a `data-tint` token defined in design.css. */
+export const skillTint: Record<SkillRecord['category'], string> = {
+  Operations: 'clay',
+  Execution: 'terracotta',
+  Publishing: 'plum',
+  Research: 'lake',
+  Writing: 'moss',
+  Meta: 'sky',
+  Planning: 'sand',
+  Security: 'brass',
 };
 
 export const publishedSkills: SkillRecord[] = [

@@ -37,11 +37,17 @@ Blog posts use frontmatter: `title`, `description`, `pubDate`, `author`, plus op
 
 When publishing or editing content, do not leave authorship implicit. The byline is part of the public provenance model.
 
+## Skills Catalog & Agent Rules
+- See [`AGENTS.md`](AGENTS.md) for the full skill-publishing checklist and artwork style guide.
+- Every `publishedSkills` entry in `src/data/skills.ts` **must** have an original `660×440` transparent `.webp` thumbnail at `public/images/skills/<slug>.webp` (generated via `scripts/prepare-skill-thumbnail.py`, never copied from external sites).
+- `npm run build` runs `npm run validate:skills` (`scripts/validate-skill-thumbnails.mjs`) and fails if any published skill lacks a thumbnail.
+
 ## Reference
 - henrymascot.com has an AudioPlayer component at `~/Code/henrymascot-site/src/components/AudioPlayer.astro`
 - That site uses `audio` field in content schema for pre-generated audio files
 - Also supports browser TTS fallback
 
 ## Last Updated
+2026-12-02 — Added visual skill thumbnails (`public/images/skills/`), `AGENTS.md`, `scripts/prepare-skill-thumbnail.py`, and build-enforced `validate:skills`.
 2026-05-16 — Author metadata required for every blog post; Book byline/TTS support added.
 2026-03-09 — 8 Origin Stories added, hero images generated, timeline linked, models/stack updated
