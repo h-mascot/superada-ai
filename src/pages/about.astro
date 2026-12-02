@@ -456,7 +456,7 @@ const feedStart = activities.slice(0, 5);
 	.grok-crew-group { display: grid; gap: 10px; }
 	.grok-crew-group-name { margin: 0; font-size: 15px; letter-spacing: .02em; display: flex; gap: 10px; align-items: baseline; }
 	.grok-crew-group-name small { font-weight: 400; opacity: .7; font-size: 13px; }
-	.grok-crew-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+	.grok-crew-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 	.grok-crew-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius, 14px); background: var(--panel); border: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
 	.grok-crew-item img { width: 56px; height: 56px; flex: none; border-radius: 30%; object-fit: cover; background: var(--panel); }
 	.grok-crew-item b { display: block; font-size: 15px; }
@@ -493,10 +493,12 @@ const feedStart = activities.slice(0, 5);
 	.info-section p + p { margin-top: 8px; }
 	.info-section a { color: var(--accent); }
 
+	@media (max-width: 1080px) {
+		.crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
 	@media (max-width: 980px) {
 		.crew-hero-inner { grid-template-columns: 1fr; }
 		.crew-wall { padding-bottom: 28px; }
-		.crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.crew-split { grid-template-columns: 1fr; }
 		.crew-bridge { position: static; }
 		.crew-card--wide { grid-template-columns: 1fr; }
@@ -518,7 +520,7 @@ const feedStart = activities.slice(0, 5);
 		.crew-tile-label small { display: none; }
 		.crew-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; gap: 12px; }
 		.crew-grid::-webkit-scrollbar { display: none; }
-		.crew-grid .crew-card { flex: 0 0 84%; scroll-snap-align: start; }
+		.crew-grid .crew-card { flex: 0 0 88%; scroll-snap-align: start; }
 		.crew-trek-list li { grid-template-columns: 1fr; gap: 8px; }
 		.crew-feed :global(.ticker-item) { grid-template-columns: 34px minmax(0, 1fr); }
 		.crew-feed :global(.ticker-meta) { grid-column: 2; justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; }
