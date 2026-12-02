@@ -1,17 +1,19 @@
 ---
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import NavIcon from '../../components/NavIcon.astro';
 import PageHero from '../../components/PageHero.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { resolveArt, resourceArt, siteArt, type AnyArtKey } from '../../data/visuals';
 
 const title = 'My agents grade my YouTube - Use Case - SuperAda';
 const description = 'Every night, agents track what Henry watches on YouTube, keep him honest against his 10-hour learning target, and turn the best videos into insights and todos.';
 const heroImage = '/use-cases/youtube-learning.webp';
 
-const steps = [
-  { label: 'Step 1', title: 'Watch', icon: 'search', copy: "An agent reads what I actually watched, both of my accounts, the trailing month. It verifies which account it's looking at before it reads a single row." },
-  { label: 'Step 2', title: 'Measure', icon: 'timeline', copy: 'Music gets filtered out, repeats deduped, and the rest becomes a learning queue: currently 484 videos, 267 hours of content, scored daily against my target.' },
-  { label: 'Step 3', title: 'Learn', icon: 'spark', copy: 'The best videos come back as proposed insights and todos. I approve them one by one. Nothing becomes a task until I say so.' },
-] as const;
+const steps: { label: string; title: string; art: AnyArtKey; copy: string }[] = [
+  { label: 'Step 1', title: 'Watch', art: 'search', copy: "An agent reads what I actually watched, both of my accounts, the trailing month. It verifies which account it's looking at before it reads a single row." },
+  { label: 'Step 2', title: 'Measure', art: 'timeline', copy: 'Music gets filtered out, repeats deduped, and the rest becomes a learning queue: currently 484 videos, 267 hours of content, scored daily against my target.' },
+  { label: 'Step 3', title: 'Learn', art: 'guides', copy: 'The best videos come back as proposed insights and todos. I approve them one by one. Nothing becomes a task until I say so.' },
+];
 ---
 <SiteLayout title={title} description={description} mainClass="yt">
   <Fragment slot="head">
@@ -45,27 +47,32 @@ const steps = [
 
     <section class="ds-section ds-grid ds-grid--2" aria-label="How it works">
       <article class="ds-card">
-        <span class="ds-card-icon"><NavIcon name="changelog" /></span>
+        <AnimatedArt {...resourceArt('crons', 'icon')} variant="badge" loading="lazy" class="yt-badge" />
         <h2>When it runs</h2>
         <p>Every night, automatically. A report lands in a private channel before I wake up: what I watched, how many hours, how that stacks against my 10-hour-a-day learning target, and which videos earned a second pass.</p>
       </article>
       <article class="ds-card">
-        <span class="ds-card-icon"><NavIcon name="signal" /></span>
+        <AnimatedArt {...siteArt('public-channels', 'icon')} variant="badge" loading="lazy" class="yt-badge" />
         <h2>What it connects to</h2>
         <p>My own YouTube accounts, read through an authenticated browser session on my own machine. Nothing and no one else's data. My learning target and the running queue backlog make up the rest.</p>
       </article>
     </section>
 
     <section id="workflow" class="ds-section yt-workflow" aria-labelledby="workflow-title">
-      <div class="yt-head">
-        <span class="ds-eyebrow">The workflow</span>
-        <h2 class="ds-h2" id="workflow-title">Watch. Measure. Learn.</h2>
+      <div class="yt-head yt-head--split">
+        <div class="yt-head-copy">
+          <span class="ds-eyebrow">The workflow</span>
+          <h2 class="ds-h2" id="workflow-title">Watch. Measure. Learn.</h2>
+        </div>
+        <div class="yt-head-stage">
+          <AnimatedArt {...resourceArt('guide-youtube-tracker')} variant="stage" loading="lazy" />
+        </div>
       </div>
       <ol class="yt-steps">
         {steps.map((step) => (
           <li class="ds-card yt-step">
             <div class="yt-step-top">
-              <span class="ds-card-icon"><NavIcon name={step.icon} /></span>
+              <AnimatedArt {...resolveArt(step.art, 'icon')} variant="badge" loading="lazy" class="yt-badge" />
               <span class="ds-card-kicker">{step.label}</span>
             </div>
             <h3>{step.title}</h3>
@@ -132,6 +139,10 @@ const steps = [
   .yt-stats .ds-stat b { font-size: clamp(34px, 3.4vw, 48px); color: var(--accent); }
 
   .yt-head { display: grid; gap: 14px; margin-bottom: 24px; }
+  .yt-head--split { grid-template-columns: minmax(0, 1fr) 260px; align-items: end; gap: 24px; }
+  .yt-head-copy { display: grid; gap: 14px; }
+  .yt-head-stage { width: 100%; }
+  .yt-badge { --art-size: 50px; }
   .yt-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: yt; }
   .yt-step { position: relative; }
   .yt-step-top { display: flex; align-items: center; justify-content: space-between; }
@@ -165,6 +176,8 @@ const steps = [
   }
   @media (max-width: 760px) {
     .yt-figure { width: 100%; }
+    .yt-head--split { grid-template-columns: 1fr; gap: 16px; }
+    .yt-head-stage { max-width: 240px; }
     .yt-standfirst > p { font-size: 25px; }
     .yt-stats { gap: 18px 28px; }
     .yt-stats .ds-stat b { font-size: 32px; }

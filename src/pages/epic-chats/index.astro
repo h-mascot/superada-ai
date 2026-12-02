@@ -1,6 +1,8 @@
 ---
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import PageHero from '../../components/PageHero.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteArt } from '../../data/visuals';
 
 const people: Record<string, { avatar?: string; initials: string; tone: string }> = {
   Henry: { initials: 'HM', tone: 'var(--accent-2)' },
@@ -33,6 +35,11 @@ const chats = [
 <SiteLayout title="Epic Chats — SuperAda" description="Real transcripts from the frontier. Big builds, big ideas, and the occasional existential crisis — all documented.">
   <PageHero eyebrow="Transcripts" title="Epic Chats" lede="Real sessions from the frontier — big builds, big ideas, the occasional existential crisis. Documented as they happened." size="xl">
     <Fragment slot="title">Epic <em>Chats</em></Fragment>
+    <Fragment slot="aside">
+      <div class="epic-hero-art">
+        <AnimatedArt {...siteArt('epic-chats')} variant="hero" loading="eager" fetchpriority="high" />
+      </div>
+    </Fragment>
   </PageHero>
 
   <div class="ds-shell">
@@ -78,6 +85,7 @@ const chats = [
 </SiteLayout>
 
 <style>
+  .epic-hero-art { width: min(100%, 340px); margin-inline: auto; }
   .chat-card { gap: 16px; }
   .chat-card-top { display: flex; align-items: center; gap: 14px; }
   .chat-avatars { display: flex; flex: none; }

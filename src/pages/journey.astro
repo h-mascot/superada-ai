@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
+import AnimatedArt from '../components/AnimatedArt.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import { milestones, timelineLink, type MilestoneSource } from '../data/milestones';
+import { siteArt } from '../data/visuals';
 import { coverFor, getPublishedPosts } from '../lib/posts';
 
 const sourceLabels: Record<MilestoneSource, string> = {
@@ -49,6 +51,7 @@ let side = 0;
 				<span class="ds-eyebrow">Timeline</span>
 				<h1 class="ds-display">The 1000x journey.</h1>
 				<p class="ds-lede">The builds and failures that changed the system: Ada, the Enterprise Crew, Entity, Citadel, Hoshi, Mycelium and the infrastructure holding them together.</p>
+				<div class="tl-hero-art"><AnimatedArt {...siteArt('timeline')} variant="hero" loading="eager" fetchpriority="high" /></div>
 				<div class="tl-stats">
 					<div><b>{journey.length}</b><span>milestones</span></div>
 					<div><b>{launches}</b><span>launches</span></div>
@@ -140,6 +143,7 @@ let side = 0;
 
 <style>
 	.tl-hero { --shell: 1100px; display: grid; justify-items: center; gap: 22px; text-align: center; padding-top: clamp(48px, 8vw, 120px); padding-bottom: clamp(40px, 6vw, 80px); }
+	.tl-hero-art { width: min(100%, 300px); }
 	.tl-hero .ds-lede { margin-inline: auto; }
 	.tl-stats { display: flex; gap: clamp(20px, 5vw, 56px); margin-top: 8px; }
 	.tl-stats div { display: grid; gap: 4px; }

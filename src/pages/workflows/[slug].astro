@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import CopyButton from '../../components/CopyButton.astro';
 import PageHero from '../../components/PageHero.astro';
 import CatalogCode from '../../components/catalog/CatalogCode.astro';
@@ -14,6 +15,7 @@ import CatalogRelated from '../../components/catalog/CatalogRelated.astro';
 import CatalogRows from '../../components/catalog/CatalogRows.astro';
 import CatalogSteps from '../../components/catalog/CatalogSteps.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { workflowArtFor } from '../../data/visuals';
 import { neighbours, statusTone } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -95,6 +97,9 @@ const moreWorkflows = neighbours(sorted, sorted.findIndex((entry) => entry.href 
         ? <a class="ds-btn ds-btn--ghost" href={data.sourceUrl}>View source</a>
         : <a class="ds-btn ds-btn--ghost" href="#install-contract">Install contract</a>}
     </CatalogHeroMeta>
+    <div slot="aside" class="cat-detail-art">
+      <AnimatedArt {...workflowArtFor(workflow.id)} variant="hero" loading="eager" fetchpriority="high" />
+    </div>
   </PageHero>
 
   <CatalogDetail sideLabel="Workflow facts and related workflows">
@@ -228,6 +233,7 @@ const moreWorkflows = neighbours(sorted, sorted.findIndex((entry) => entry.href 
 </SiteLayout>
 
 <style>
+  .cat-detail-art { width: min(100%, 300px); margin-inline: auto; }
   .cat-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-width: 0; }
   .cat-subblock { display: grid; gap: 12px; min-width: 0; }
   .cat-note { padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14.5px; }

@@ -1,0 +1,183 @@
+---
+interface Props {
+  animated: string;
+  staticSrc: string;
+  width: number;
+  height: number;
+  alt?: string;
+  variant?: 'hero' | 'stage' | 'badge' | 'nav' | 'sidebar';
+  tint?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+}
+
+const {
+  animated,
+  staticSrc,
+  width,
+  height,
+  alt = '',
+  variant = 'stage',
+  tint,
+  loading = 'lazy',
+  fetchpriority,
+  class: className,
+} = Astro.props;
+---
+
+<picture
+  class:list={['sa-art', `sa-art--${variant}`, className]}
+  style={tint ? `--tint: ${tint}` : undefined}
+  aria-hidden={alt === '' ? 'true' : undefined}
+>
+  <source srcset={animated} type="image/webp" media="(prefers-reduced-motion: no-preference)" />
+  <img
+    src={staticSrc}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .sa-art {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    line-height: 0;
+  }
+  .sa-art img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Page hero floating miniature */
+  .sa-art--hero {
+    display: grid;
+    width: 100%;
+    max-width: 520px;
+  }
+  .sa-art--hero img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 24px 28px rgba(70, 45, 20, 0.16)) drop-shadow(0 4px 6px rgba(70, 45, 20, 0.08));
+  }
+  :global(html[data-theme="current"]) .sa-art--hero img,
+  :global(html[data-theme="neon"]) .sa-art--hero img {
+    filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.56)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  }
+
+  /* SkillCard-style 3:2 tinted stage */
+  .sa-art--stage {
+    --stage-bg: color-mix(in srgb, var(--tint, var(--accent)) 13%, var(--panel-soft));
+    --stage-glow: color-mix(in srgb, var(--tint, var(--accent)) 22%, transparent);
+    --img-shadow: drop-shadow(0 14px 16px rgba(70, 45, 20, 0.16)) drop-shadow(0 3px 4px rgba(70, 45, 20, 0.1));
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 8% 10% 6%;
+    border-radius: calc(var(--radius-lg) - 8px);
+    background: radial-gradient(ellipse 70% 60% at 50% 72%, var(--stage-glow), transparent 72%), var(--stage-bg);
+    overflow: hidden;
+    isolation: isolate;
+    box-sizing: border-box;
+  }
+  .sa-art--stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint, var(--accent)) 11%, transparent);
+    pointer-events: none;
+  }
+  :global(html[data-theme="current"]) .sa-art--stage {
+    --stage-bg: color-mix(in srgb, var(--tint, var(--accent)) 9%, var(--panel-soft));
+    --stage-glow: color-mix(in srgb, var(--tint, var(--accent)) 16%, transparent);
+    --img-shadow: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+  }
+  :global(html[data-theme="neon"]) .sa-art--stage {
+    --stage-bg: color-mix(in srgb, var(--tint, var(--accent)) 8%, var(--panel-soft));
+    --stage-glow: color-mix(in srgb, var(--tint, var(--accent)) 14%, transparent);
+    --img-shadow: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6))
+      drop-shadow(0 0 18px color-mix(in srgb, var(--tint, var(--accent)) 14%, transparent));
+  }
+  .sa-art--stage img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: var(--img-shadow);
+    transition: transform 0.6s var(--ease-out, ease);
+  }
+  @media (hover: hover) {
+    :global(a:hover) .sa-art--stage img,
+    :global(article:hover) .sa-art--stage img {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Tactile floating badge (replaces ds-card-icon) */
+  .sa-art--badge {
+    width: var(--art-size, 54px);
+    height: var(--art-size, 54px);
+    padding: 5px;
+    border-radius: 15px;
+    border: 1px solid color-mix(in srgb, var(--tint, var(--accent)) 24%, var(--border));
+    background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--tint, var(--accent)) 18%, transparent), transparent 72%),
+      color-mix(in srgb, var(--tint, var(--accent)) 8%, var(--panel-soft));
+    box-sizing: border-box;
+  }
+  .sa-art--badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 7px rgba(70, 45, 20, 0.16));
+  }
+  :global(html[data-theme="current"]) .sa-art--badge img,
+  :global(html[data-theme="neon"]) .sa-art--badge img {
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+  }
+
+  /* Compact desktop nav, mobile tabbar, More sheet, and sidebar icons */
+  .sa-art--nav {
+    width: var(--art-size, 22px);
+    height: var(--art-size, 22px);
+  }
+  .sa-art--sidebar {
+    width: var(--art-size, 20px);
+    height: var(--art-size, 20px);
+  }
+  .sa-art--nav img,
+  .sa-art--sidebar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(70, 45, 20, 0.2));
+  }
+  :global(html[data-theme="current"]) .sa-art--nav img,
+  :global(html[data-theme="current"]) .sa-art--sidebar img,
+  :global(html[data-theme="neon"]) .sa-art--nav img,
+  :global(html[data-theme="neon"]) .sa-art--sidebar img {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sa-art--stage img {
+      transition: none;
+    }
+    :global(a:hover) .sa-art--stage img,
+    :global(article:hover) .sa-art--stage img {
+      transform: none;
+    }
+  }
+</style>

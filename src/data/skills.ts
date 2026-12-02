@@ -40,6 +40,9 @@ export type SkillRecord = {
 
 export const skillThumbnailFor = (skill: Pick<SkillRecord, 'slug' | 'thumbnail'>) => skill.thumbnail ?? `/images/skills/${skill.slug}.webp`;
 
+export const skillStaticThumbnailFor = (skill: Pick<SkillRecord, 'slug' | 'thumbnail'>) =>
+  skillThumbnailFor(skill).replace(/\.webp$/, '-static.webp');
+
 /** Maps each category to a `data-tint` token defined in design.css. */
 export const skillTint: Record<SkillRecord['category'], string> = {
   Operations: 'clay',

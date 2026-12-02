@@ -1,11 +1,13 @@
 ---
 import { publishedPlugins, pluginPlatforms } from '../../data/plugins';
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import PageHero from '../../components/PageHero.astro';
 import CatalogCard from '../../components/catalog/CatalogCard.astro';
 import CatalogCrossBand from '../../components/catalog/CatalogCrossBand.astro';
 import CatalogHeroMeta from '../../components/catalog/CatalogHeroMeta.astro';
 import CatalogStats from '../../components/catalog/CatalogStats.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { pluginArtFor, resourceArt } from '../../data/visuals';
 import { catalogs, countBy, statusTone } from '../../lib/catalog';
 
 const plugins = [...publishedPlugins].sort((a, b) => a.title.localeCompare(b.title));
@@ -31,17 +33,21 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/plugins/')
       <a class="ds-btn" href="#catalog">Browse {plugins.length} plugins <span aria-hidden="true">↓</span></a>
       {otherCatalogs.map((catalog) => <a class="ds-btn ds-btn--ghost" href={catalog.href}>{catalog.title}</a>)}
     </CatalogHeroMeta>
-    <CatalogStats
-      slot="aside"
-      label="Plugins by status"
-      items={[
-        { value: plugins.length, label: 'Plugins' },
-        { value: byStatus.get('Live') ?? 0, label: 'Live', tone: 'live' },
-        { value: (byStatus.get('Draft') ?? 0) + (byStatus.get('Beta') ?? 0) + (byStatus.get('Internal') ?? 0), label: 'Draft or beta', tone: 'warn' },
-        { value: platformsInUse.size, label: 'Runtimes' },
-      ]}
-      caption={`Supported runtimes: ${[...platformsInUse].map((platform) => platformLabel(platform)).join(' · ')}.`}
-    />
+    <div slot="aside" class="cat-hero-aside">
+      <div class="cat-hero-art">
+        <AnimatedArt {...resourceArt('plugins')} variant="hero" loading="eager" fetchpriority="high" />
+      </div>
+      <CatalogStats
+        label="Plugins by status"
+        items={[
+          { value: plugins.length, label: 'Plugins' },
+          { value: byStatus.get('Live') ?? 0, label: 'Live', tone: 'live' },
+          { value: (byStatus.get('Draft') ?? 0) + (byStatus.get('Beta') ?? 0) + (byStatus.get('Internal') ?? 0), label: 'Draft or beta', tone: 'warn' },
+          { value: platformsInUse.size, label: 'Runtimes' },
+        ]}
+        caption={`Supported runtimes: ${[...platformsInUse].map((platform) => platformLabel(platform)).join(' · ')}.`}
+      />
+    </div>
   </PageHero>
 
   <section class="ds-shell cat-catalog" id="catalog" aria-labelledby="catalog-title">
@@ -59,6 +65,7 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/plugins/')
           title={plugin.title}
           tagline={plugin.tagline}
           summary={plugin.summary}
+          art={pluginArtFor(plugin.slug)}
           badges={[
             { label: plugin.status, tone: statusTone(plugin.status) },
             { label: plugin.category, tone: 'plain' },
@@ -82,6 +89,8 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/plugins/')
 </SiteLayout>
 
 <style>
+  .cat-hero-aside { display: grid; gap: 16px; justify-items: center; }
+  .cat-hero-art { width: min(100%, 280px); }
   .cat-catalog { scroll-margin-top: var(--chrome-top); }
   .cat-catalog-head p { max-width: 44rem; margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
   .cat-grid { gap: 18px; }

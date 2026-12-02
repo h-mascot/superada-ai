@@ -1,8 +1,9 @@
 ---
-import NavIcon from '../components/NavIcon.astro';
+import AnimatedArt from '../components/AnimatedArt.astro';
 import PageHero from '../components/PageHero.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE_TITLE } from '../consts';
+import { siteArt } from '../data/visuals';
 ---
 <SiteLayout title={`404 | ${SITE_TITLE}`} description="Page not found" mainClass="nf">
 	<PageHero eyebrow="404 · Page not found" title="Lost in the cosmos" lede="You found the 404 page! That's more effort than most visitors put in. Unfortunately, the page you're looking for went on a gap year and never came back." size="lg">
@@ -29,19 +30,19 @@ import { SITE_TITLE } from '../consts';
 	<div class="ds-shell">
 		<section class="ds-grid ds-grid--3 nf-routes" aria-label="Ways back">
 			<a class="ds-card nf-route" href="/">
-				<span class="ds-card-icon"><NavIcon name="home" /></span>
+				<AnimatedArt {...siteArt('home', 'icon')} variant="badge" loading="lazy" class="nf-route-art" />
 				<h2>Home</h2>
 				<p>Back to the bridge.</p>
 				<span class="ds-card-foot"><span class="ds-card-link">Go home <span aria-hidden="true">→</span></span></span>
 			</a>
 			<a class="ds-card nf-route" href="/blog">
-				<span class="ds-card-icon"><NavIcon name="log" /></span>
+				<AnimatedArt {...siteArt('ship-log', 'icon')} variant="badge" loading="lazy" class="nf-route-art" />
 				<h2>Ship Log</h2>
 				<p>The latest notes from the crew.</p>
 				<span class="ds-card-foot"><span class="ds-card-link">Read the log <span aria-hidden="true">→</span></span></span>
 			</a>
 			<button type="button" class="ds-card nf-route" data-search-open>
-				<span class="ds-card-icon"><NavIcon name="search" /></span>
+				<AnimatedArt {...siteArt('search', 'icon')} variant="badge" loading="lazy" class="nf-route-art" />
 				<h2>Search</h2>
 				<p>Find the page you meant.</p>
 				<span class="ds-card-foot"><span class="ds-card-link">Open search <span aria-hidden="true">→</span><kbd>/</kbd></span></span>
@@ -88,8 +89,8 @@ import { SITE_TITLE } from '../consts';
 		.nf-zero { width: 120px; }
 		.nf-route kbd { display: none; }
 		.nf-routes { gap: 10px; }
-		.nf-route { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; border-radius: var(--radius-md); }
-		.nf-route .ds-card-icon { grid-row: span 2; }
+		.nf-route { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; border-radius: var(--radius-md); }
+		.nf-route .ds-card-icon, .nf-route :global(.nf-route-art) { grid-row: span 2; --art-size: 46px; }
 		.nf-route h2 { font-size: 20px; }
 		.nf-route p { grid-column: 2; font-size: 14.5px; line-height: 1.4; }
 		.nf-route .ds-card-foot { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0; }

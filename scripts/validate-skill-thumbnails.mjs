@@ -46,8 +46,13 @@ const checkAsset = (label, publicPath) => {
 };
 
 checkAsset('skills hero', '/images/skills/hero-skills.webp');
+checkAsset('skills hero static', '/images/skills/hero-skills-static.webp');
+checkAsset('skills hero icon', '/images/skills/hero-skills-icon.webp');
+checkAsset('skills hero icon static', '/images/skills/hero-skills-icon-static.webp');
 for (const entry of entries) {
   checkAsset(entry.slug, entry.publicPath);
+  const staticPath = entry.publicPath.replace(/\.webp$/, '-static.webp');
+  checkAsset(`${entry.slug} static fallback`, staticPath);
 }
 
 if (missing.length > 0) {

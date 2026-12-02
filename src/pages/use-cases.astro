@@ -1,7 +1,9 @@
 ---
+import AnimatedArt from '../components/AnimatedArt.astro';
 import NavIcon from '../components/NavIcon.astro';
 import PageHero from '../components/PageHero.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteArt } from '../data/visuals';
 
 const title = 'Use Cases - SuperAda';
 const description = 'Plain-English examples of how Henry and the Enterprise Crew use agents for research, meetings, inboxes, shipping, and operations.';
@@ -135,6 +137,9 @@ const areas = new Set(useCases.map((item) => item.category)).size;
     <a class="ds-btn" href="#examples">See the examples <span aria-hidden="true">↓</span></a>
     <a class="ds-btn ds-btn--ghost" href="/resources/agent-workflow-atlas/">Workflow atlas</a>
     <Fragment slot="aside">
+      <div class="uc-hero-art">
+        <AnimatedArt {...siteArt('use-cases')} variant="hero" loading="eager" fetchpriority="high" />
+      </div>
       <div class="ds-stats uc-stats">
         <div class="ds-stat"><b>{useCases.length}</b><span>recurring jobs mapped</span></div>
         <div class="ds-stat"><b>{areas}</b><span>areas of work</span></div>
@@ -146,12 +151,12 @@ const areas = new Set(useCases.map((item) => item.category)).size;
   <div class="ds-shell">
     <section class="ds-grid ds-grid--2 uc-intro" aria-label="What the page covers">
       <article class="ds-card">
-        <span class="ds-card-icon"><NavIcon name="docs" /></span>
+        <AnimatedArt {...siteArt('operator-docs', 'icon')} variant="badge" loading="lazy" class="uc-intro-badge" />
         <h2>Readable by a normal operator</h2>
         <p>Each example explains the work in human terms. “Meeting prep” is easier to understand than “calendar-aware contextual synthesis loop,” which sounds like a SaaS landing page got trapped in a blender.</p>
       </article>
       <article class="ds-card ds-card--feature">
-        <span class="ds-card-icon"><NavIcon name="shield" /></span>
+        <AnimatedArt {...siteArt('human-gate', 'icon')} variant="badge" loading="lazy" class="uc-intro-badge" />
         <h2>Built around approval</h2>
         <p>The useful part is not just that an agent can act. It is knowing what it can do alone, what it should draft, and where it must stop for Henry.</p>
       </article>
@@ -265,6 +270,8 @@ const areas = new Set(useCases.map((item) => item.category)).size;
   .uc-story { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start; }
 
   .uc-setup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); }
+  .uc-hero-art { width: min(100%, 280px); margin-inline: auto; }
+  .uc-intro-badge { --art-size: 52px; }
   .uc-setup-head { display: grid; gap: 14px; align-content: start; }
   .uc-setup-head p { color: var(--muted); font-size: 16px; line-height: 1.65; }
   .uc-steps { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: step; }

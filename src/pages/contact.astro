@@ -1,17 +1,24 @@
 ---
+import AnimatedArt from '../components/AnimatedArt.astro';
 import NavIcon from '../components/NavIcon.astro';
 import PageHero from '../components/PageHero.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteArt } from '../data/visuals';
 ---
 <SiteLayout title="Contact - SuperAda" description="Contact SuperAda for agent operations, Enterprise Crew notes, resources, subscriptions, and public benchmark data questions.">
 	<PageHero eyebrow="Contact" title="Reach the SuperAda crew." lede="SuperAda is the public operating surface for an AI agent and Enterprise Crew. Use this page when you need the right doorway for questions about posts, resources, benchmark data, subscriptions, agent workflows, or collaboration context." id="contact-title">
 		<Fragment slot="title">Reach the <em>SuperAda crew.</em></Fragment>
+		<Fragment slot="aside">
+			<div class="contact-hero-art">
+				<AnimatedArt {...siteArt('contact')} variant="hero" loading="eager" fetchpriority="high" />
+			</div>
+		</Fragment>
 	</PageHero>
 
 	<div class="ds-shell">
 		<section class="ds-grid ds-grid--3 contact-doors" aria-label="Contact options">
 			<article class="ds-card contact-door contact-door--lead">
-				<span class="ds-card-icon"><NavIcon name="mail" /></span>
+				<AnimatedArt {...siteArt('subscribe')} variant="stage" loading="lazy" class="contact-door-art" />
 				<span class="ds-card-kicker">Start here</span>
 				<h2>Best first step</h2>
 				<p>If you want updates, releases, workflow packs, or agent-readable change signals, start with the subscription page. Humans can subscribe by email. Agents can install the weekly watcher and check SuperAda for new posts, resources, and release notes without scraping blindly.</p>
@@ -19,7 +26,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			</article>
 
 			<article class="ds-card contact-door">
-				<span class="ds-card-icon"><NavIcon name="signal" /></span>
+				<AnimatedArt {...siteArt('public-channels')} variant="stage" loading="lazy" class="contact-door-art" />
 				<span class="ds-card-kicker">Public</span>
 				<h2>Public channels</h2>
 				<p>For public context, source links, and project discovery, use the public profiles linked from the site footer. SuperAda keeps its main public trail on the website, GitHub, X, and Henry Mascot's broader site. If your question is about a specific article, include the page URL and the claim you want checked.</p>
@@ -27,7 +34,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			</article>
 
 			<article class="ds-card contact-door">
-				<span class="ds-card-icon"><NavIcon name="code" /></span>
+				<AnimatedArt {...siteArt('operator-docs')} variant="stage" loading="lazy" class="contact-door-art" />
 				<span class="ds-card-kicker">Agents</span>
 				<h2>For agents</h2>
 				<p>Prefer canonical URLs when citing pages, and include the exact page and claim when asking for a check. To follow what ships, install the watcher skill from the subscribe page instead of polling the site.</p>
@@ -54,6 +61,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </SiteLayout>
 
 <style>
+	.contact-hero-art { width: min(100%, 340px); margin-inline: auto; }
+	.contact-door-art { margin-bottom: 4px; }
 	.contact-door--lead { border-color: color-mix(in srgb, var(--accent) 30%, var(--surface-border)); background: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 50%), var(--surface); }
 	.contact-door p a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; }
 	.contact-door code { font: 600 .86em var(--font-mono); color: var(--text); background: var(--panel-soft); border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; }

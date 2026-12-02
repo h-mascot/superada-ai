@@ -1,13 +1,14 @@
 ---
+import AnimatedArt from '../components/AnimatedArt.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import NavIcon from '../components/NavIcon.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { crew as roster, hermesSlugs } from '../data/crew';
 import { milestones } from '../data/milestones';
 import { BENCHY_URL, WEEKLY_CLAW_URL } from '../data/siteNav';
+import { resolveArt, siteArt, type AnyArtKey } from '../data/visuals';
 import { getPublishedPosts } from '../lib/posts';
 
 const posts = await getPublishedPosts();
@@ -20,12 +21,12 @@ const weeks = Object.keys(import.meta.glob('/public/weekly-claw/week*/slide-01.j
 	.filter((match): match is RegExpMatchArray => !!match)
 	.sort((a, b) => Number(b[2]) - Number(a[2]) || a[3].localeCompare(b[3]));
 const latestWeek = weeks[0];
-const explore = [
-	{ href: '/resources', icon: 'atlas', title: 'Resource atlas', copy: 'Playgrounds, studies, benchmarks and field notes, mapped for reuse.' },
-	{ href: '/journey', icon: 'timeline', title: 'Timeline', copy: 'Every milestone of the 1000x journey, with receipts.' },
-	{ href: '/use-cases', icon: 'cases', title: 'Use cases', copy: 'How the crew runs real work, with a human approving what matters.' },
-	{ href: BENCHY_URL, icon: 'bench', title: 'Benchy', copy: 'How each model does the work Henry actually needs, with evidence.', external: true },
-	{ href: '/resources/archive/', icon: 'atlas', title: 'Archive', copy: 'Browse earlier SuperAda resources, including the OpenClaw changelog and Software Factory.' },
+const explore: { href: string; art: AnyArtKey; title: string; copy: string; external?: boolean }[] = [
+	{ href: '/resources', art: 'resources', title: 'Resource atlas', copy: 'Playgrounds, studies, benchmarks and field notes, mapped for reuse.' },
+	{ href: '/journey', art: 'timeline', title: 'Timeline', copy: 'Every milestone of the 1000x journey, with receipts.' },
+	{ href: '/use-cases', art: 'use-cases', title: 'Use cases', copy: 'How the crew runs real work, with a human approving what matters.' },
+	{ href: BENCHY_URL, art: 'benchy', title: 'Benchy', copy: 'How each model does the work Henry actually needs, with evidence.', external: true },
+	{ href: '/resources/archive/', art: 'archive', title: 'Archive', copy: 'Browse earlier SuperAda resources, including the OpenClaw changelog and Software Factory.' },
 ];
 
 const coreCrew = roster.filter((member) => hermesSlugs.includes(member.slug) || member.slug === 'data');
@@ -146,7 +147,10 @@ const homepageStructuredData = {
 
 				<section class="ds-shell home-block" aria-labelledby="home-log-title">
 					<div class="ds-section-head">
-						<div class="home-head"><span class="ds-eyebrow">Ship Log</span><h2 class="ds-h2" id="home-log-title">Latest from the bridge</h2></div>
+						<div class="home-head home-head--illustrated">
+							<AnimatedArt {...siteArt('ship-log', 'icon')} variant="badge" loading="lazy" class="home-head-art" />
+							<div><span class="ds-eyebrow">Ship Log</span><h2 class="ds-h2" id="home-log-title">Latest from the bridge</h2></div>
+						</div>
 						<a class="home-more" href="/blog">All posts <span aria-hidden="true">→</span></a>
 					</div>
 					{leadPost && <PostCard post={leadPost} variant="feature" />}
@@ -162,7 +166,7 @@ const homepageStructuredData = {
 					<div class="home-explore">
 						{explore.map((item) => (
 							<a class="ds-card home-tile" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined}>
-								<span class="ds-card-icon"><NavIcon name={item.icon} /></span>
+								<AnimatedArt {...resolveArt(item.art)} variant="stage" loading="lazy" class="home-tile-art" />
 								<h3>{item.title}</h3>
 								<p>{item.copy}</p>
 							</a>
@@ -172,8 +176,13 @@ const homepageStructuredData = {
 
 				<section class="ds-shell home-block home-split" aria-label="Journey and Weekly Claw">
 					<div class="ds-panel home-journey">
-						<span class="ds-eyebrow">Timeline</span>
-						<h2 class="ds-h2">The 1000x journey has receipts.</h2>
+						<div class="home-journey-head">
+							<AnimatedArt {...siteArt('timeline', 'icon')} variant="badge" loading="lazy" class="home-head-art" />
+							<div>
+								<span class="ds-eyebrow">Timeline</span>
+								<h2 class="ds-h2">The 1000x journey has receipts.</h2>
+							</div>
+						</div>
 						<ol>
 							{latestMilestones.map((milestone) => (
 								<li>
@@ -482,6 +491,11 @@ html[data-theme="light"] .scene-stack img { filter:invert(1) hue-rotate(180deg);
 .home-front > .world-scroll { margin-top:0; }
 .home-block + .home-block { margin-top:clamp(64px,8vw,120px); }
 .home-head { display:grid; gap:12px; }
+.home-head--illustrated { display:flex; align-items:center; gap:16px; }
+.home-head--illustrated > div, .home-journey-head > div { display:grid; gap:8px; }
+.home-journey-head { display:flex; align-items:center; gap:16px; }
+.home-head-art { --art-size: 48px; }
+.home-tile-art { margin-bottom:4px; }
 .home-more { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--accent); font-size:12px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
 .home-stories { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; }
 .home-story { display:grid; justify-items:center; gap:6px; text-align:center; color:var(--text); min-width:0; }

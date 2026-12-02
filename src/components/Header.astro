@@ -1,6 +1,8 @@
 ---
+import AnimatedArt from './AnimatedArt.astro';
 import NavIcon from './NavIcon.astro';
 import { isCurrentPath, mobileTabs, moreNav, primaryNav } from '../data/siteNav';
+import { resolveArt, siteArt } from '../data/visuals';
 
 const { pathname } = Astro.url;
 
@@ -21,12 +23,15 @@ const activeTabIndex = activeTab ? mobileTabs.findIndex((tab) => tab.href === ac
 		<div class="nav-links" data-nav-links>
 			<span class="nav-indicator" aria-hidden="true"></span>
 			{primaryNav.map((item) => (
-				<a href={item.href} class:list={["nav-link", { "is-current": isCurrentPath(pathname, item.href) }]} aria-current={isCurrentPath(pathname, item.href) ? 'page' : undefined}>{item.label}</a>
+				<a href={item.href} class:list={["nav-link", { "is-current": isCurrentPath(pathname, item.href) }]} aria-current={isCurrentPath(pathname, item.href) ? 'page' : undefined}>
+					{item.art ? <AnimatedArt {...resolveArt(item.art, 'icon')} variant="nav" loading="eager" class="nav-art" /> : <NavIcon name={item.icon} />}
+					<span>{item.label}</span>
+				</a>
 			))}
 		</div>
 		<div class="header-actions">
 			<button type="button" class="search-trigger" data-search-open aria-label="Search SuperAda" aria-keyshortcuts="Meta+K Control+K">
-				<NavIcon name="search" />
+				<AnimatedArt {...siteArt('search', 'icon')} variant="nav" loading="eager" class="search-art" />
 				<span class="search-trigger-label">Search</span>
 				<kbd class="search-trigger-kbd" data-kbd-hint>⌘K</kbd>
 			</button>
@@ -51,12 +56,12 @@ const activeTabIndex = activeTab ? mobileTabs.findIndex((tab) => tab.href === ac
 	<span class="tab-indicator" style={`--tab-i:${activeTabIndex}`} aria-hidden="true"></span>
 	{mobileTabs.map((tab) => (
 		<a href={tab.href} class:list={["app-tab", { "is-active": activeTab === tab.href }]} aria-current={activeTab === tab.href ? 'page' : undefined}>
-			<span class="app-tab-icon"><NavIcon name={tab.icon} /></span>
+			<span class="app-tab-icon">{tab.art ? <AnimatedArt {...resolveArt(tab.art, 'icon')} variant="nav" loading="eager" class="app-tab-art" /> : <NavIcon name={tab.icon} />}</span>
 			<span class="app-tab-label">{tab.label}</span>
 		</a>
 	))}
 	<button type="button" class:list={["app-tab", { "is-active": moreActive }]} data-sheet-open aria-haspopup="dialog" aria-controls="app-sheet">
-		<span class="app-tab-icon"><NavIcon name="more" /></span>
+		<span class="app-tab-icon"><AnimatedArt {...siteArt('more-drawer', 'icon')} variant="nav" loading="eager" class="app-tab-art" /></span>
 		<span class="app-tab-label">More</span>
 	</button>
 </nav>
@@ -65,12 +70,12 @@ const activeTabIndex = activeTab ? mobileTabs.findIndex((tab) => tab.href === ac
 	<div class="app-sheet-panel" data-sheet-panel>
 		<div class="app-sheet-grabber" data-sheet-grabber aria-hidden="true"><span></span></div>
 		<button type="button" class="app-sheet-search" data-search-open>
-			<NavIcon name="search" /><span>Search posts, crew, skills…</span>
+			<AnimatedArt {...siteArt('search', 'icon')} variant="nav" loading="lazy" class="search-art" /><span>Search posts, crew, skills…</span>
 		</button>
 		<div class="app-sheet-grid">
 			{moreNav.map((item) => (
 				<a href={item.href} class:list={["app-sheet-link", { "is-current": !item.external && isCurrentPath(pathname, item.href) }]} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined}>
-					<span class="app-sheet-icon"><NavIcon name={item.icon} /></span>
+					<span class="app-sheet-icon">{item.art ? <AnimatedArt {...resolveArt(item.art, 'icon')} variant="nav" loading="lazy" class="app-sheet-art" /> : <NavIcon name={item.icon} />}</span>
 					<span>{item.label}</span>
 				</a>
 			))}
@@ -96,7 +101,7 @@ const activeTabIndex = activeTab ? mobileTabs.findIndex((tab) => tab.href === ac
 <dialog class="cmdk" aria-label="Search SuperAda" tabindex="-1" autofocus data-cmdk>
 	<div class="cmdk-panel" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-owns="cmdk-results">
 		<div class="cmdk-input-row">
-			<NavIcon name="search" />
+			<AnimatedArt {...siteArt('search', 'icon')} variant="nav" loading="lazy" class="search-art" />
 			<input type="search" class="cmdk-input" placeholder="Search posts, crew, skills, pages…" aria-label="Search" aria-controls="cmdk-results" autocomplete="off" spellcheck="false" enterkeyhint="go" data-cmdk-input />
 			<button type="button" class="cmdk-close" data-cmdk-close aria-label="Close search"><span>Esc</span></button>
 		</div>

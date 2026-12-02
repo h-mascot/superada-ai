@@ -1,5 +1,5 @@
 ---
-import { skillThumbnailFor, skillTint, type SkillRecord } from '../../data/skills';
+import { skillStaticThumbnailFor, skillThumbnailFor, skillTint, type SkillRecord } from '../../data/skills';
 
 interface Props {
 	skill: Pick<SkillRecord, 'slug' | 'title' | 'description' | 'category' | 'availability' | 'thumbnail'>;
@@ -19,15 +19,18 @@ const descId = `skill-card-${skill.slug}-desc`;
 	aria-describedby={descId}
 >
 	<figure class="skill-card-stage" aria-hidden="true">
-		<img
-			src={skillThumbnailFor(skill)}
-			width="660"
-			height="440"
-			alt=""
-			loading="lazy"
-			decoding="async"
-			class="skill-card-img"
-		/>
+		<picture class="skill-picture">
+			<source srcset={skillThumbnailFor(skill)} type="image/webp" media="(prefers-reduced-motion: no-preference)" />
+			<img
+				src={skillStaticThumbnailFor(skill)}
+				width="660"
+				height="440"
+				alt=""
+				loading="lazy"
+				decoding="async"
+				class="skill-card-img"
+			/>
+		</picture>
 	</figure>
 	<div class="skill-card-body">
 		<h3 class="skill-card-title" id={titleId}>{skill.title}</h3>
@@ -93,6 +96,7 @@ const descId = `skill-card-${skill.slug}-desc`;
 		isolation: isolate;
 	}
 	.skill-card-stage::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 10%, transparent); pointer-events: none; }
+	.skill-picture { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; }
 	.skill-card-img {
 		display: block;
 		width: 100%;

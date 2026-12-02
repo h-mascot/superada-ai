@@ -1,9 +1,11 @@
 ---
+import AnimatedArt from '../components/AnimatedArt.astro';
 import ScrollWorld from '../components/ScrollWorld.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE_TITLE } from '../consts';
 import { enterpriseCrewWorld } from '../data/scrollWorlds';
 import { grokCrew, grokCrewCount } from '../data/grokCrew';
+import { siteArt } from '../data/visuals';
 
 const coreAgents = [
   {
@@ -185,14 +187,19 @@ const feedStart = activities.slice(0, 5);
 					<a class="ds-btn ds-btn--ghost" href="#data-title">Meet Data</a>
 				</div>
 			</div>
-			<nav class="crew-wall" aria-label="Jump to a crew member" data-no-reveal>
-				{roster.map((agent, index) => (
-					<a href={`/crew/${agent.slug}`} class="crew-tile" style={`--agent-accent:${agent.accent}; --i:${index}`}>
-						<img src={agent.avatar} alt="" width="160" height="160" loading={index < 8 ? 'eager' : 'lazy'} />
-						<span class="crew-tile-label"><b>{agent.name}</b><small>{agent.role}</small></span>
-					</a>
-				))}
-			</nav>
+			<div class="crew-hero-visual">
+				<div class="crew-hero-orrery">
+					<AnimatedArt {...siteArt('crew')} variant="hero" loading="eager" fetchpriority="high" />
+				</div>
+				<nav class="crew-wall" aria-label="Jump to a crew member" data-no-reveal>
+					{roster.map((agent, index) => (
+						<a href={`/crew/${agent.slug}`} class="crew-tile" style={`--agent-accent:${agent.accent}; --i:${index}`}>
+							<img src={agent.avatar} alt="" width="160" height="160" loading={index < 8 ? 'eager' : 'lazy'} />
+							<span class="crew-tile-label"><b>{agent.name}</b><small>{agent.role}</small></span>
+						</a>
+					))}
+				</nav>
+			</div>
 		</div>
 	</section>
 
@@ -402,7 +409,9 @@ const feedStart = activities.slice(0, 5);
 	.crew-hero-title { font: 500 clamp(56px, 7.4vw, 116px)/.9 var(--font-display); letter-spacing: -.065em; color: var(--text); text-wrap: balance; }
 	.crew-hero-title em { font-style: normal; color: var(--accent); }
 	.crew-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-	.crew-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+	.crew-hero-visual { display: grid; gap: 18px; justify-items: center; }
+	.crew-hero-orrery { width: min(100%, 270px); }
+	.crew-wall { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 	.crew-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 22px; border: 1px solid color-mix(in srgb, var(--agent-accent) 40%, var(--surface-border)); background: var(--panel); box-shadow: 0 18px 50px color-mix(in srgb, var(--agent-accent) 14%, transparent); animation: crew-tile-in .8s var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms + .15s); transition: transform .5s var(--ease-spring), box-shadow .4s ease, border-color .3s ease; }
 	.crew-tile:nth-child(4n + 2), .crew-tile:nth-child(4n + 4) { translate: 0 28px; }
 	@keyframes crew-tile-in { from { opacity: 0; transform: translateY(30px) scale(.92); } }

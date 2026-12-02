@@ -1,5 +1,6 @@
 ---
 import { publishedPlugins, pluginMap, pluginPlatforms } from '../../data/plugins';
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import CopyButton from '../../components/CopyButton.astro';
 import PageHero from '../../components/PageHero.astro';
 import CatalogCode from '../../components/catalog/CatalogCode.astro';
@@ -13,6 +14,7 @@ import CatalogRelated from '../../components/catalog/CatalogRelated.astro';
 import CatalogRows from '../../components/catalog/CatalogRows.astro';
 import CatalogSteps from '../../components/catalog/CatalogSteps.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { pluginArtFor } from '../../data/visuals';
 import { clawhubLinkFor, neighbours, statusTone } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -66,6 +68,9 @@ const morePlugins = neighbours(sorted, sorted.findIndex((entry) => entry.href ==
       <a class="ds-btn ds-btn--ghost" href={plugin.sourceUrl}>View source</a>
       {clawhubLink && <a class="ds-btn ds-btn--ghost" href={clawhubLink}>Open on ClawHub</a>}
     </CatalogHeroMeta>
+    <div slot="aside" class="cat-detail-art">
+      <AnimatedArt {...pluginArtFor(plugin.slug)} variant="hero" loading="eager" fetchpriority="high" />
+    </div>
   </PageHero>
 
   <CatalogDetail sideLabel="Plugin facts and other plugins">
@@ -143,6 +148,7 @@ const morePlugins = neighbours(sorted, sorted.findIndex((entry) => entry.href ==
 </SiteLayout>
 
 <style>
+  .cat-detail-art { width: min(100%, 300px); margin-inline: auto; }
   .cat-panel-btn { min-height: 44px; padding: 0 18px; }
   .cat-side-cta { display: contents; }
   @media (max-width: 980px) { .cat-side-cta { display: none; } }

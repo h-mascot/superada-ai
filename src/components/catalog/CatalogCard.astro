@@ -1,13 +1,16 @@
 ---
+import AnimatedArt from '../AnimatedArt.astro';
 import CopyButton from '../CopyButton.astro';
 import CatalogBadges from './CatalogBadges.astro';
 import type { Badge } from '../../lib/catalog';
+import type { ResolvedArt } from '../../data/visuals';
 
 interface Props {
 	href: string;
 	title: string;
 	tagline: string;
 	summary?: string;
+	art?: ResolvedArt;
 	badges: Badge[];
 	facts?: { label: string; value: string; href?: string; mono?: boolean }[];
 	command?: string;
@@ -19,9 +22,10 @@ interface Props {
 	headingLevel?: 'h2' | 'h3';
 }
 
-const { href, title, tagline, summary, badges, facts = [], command, commandFallback, meta = [], cta, attrs = {}, headingLevel: Heading = 'h2' } = Astro.props;
+const { href, title, tagline, summary, art, badges, facts = [], command, commandFallback, meta = [], cta, attrs = {}, headingLevel: Heading = 'h2' } = Astro.props;
 ---
 <article class="ds-card cat-card" {...attrs}>
+	{art && <AnimatedArt {...art} variant="stage" loading="lazy" class="cc-stage" />}
 	<CatalogBadges badges={badges} />
 	<Heading class="cat-card-title"><a class="cat-card-link" href={href}>{title}</a></Heading>
 	<p class="cat-card-tagline">{tagline}</p>

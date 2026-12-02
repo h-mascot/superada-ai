@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AnimatedArt from '../../components/AnimatedArt.astro';
 import PageHero from '../../components/PageHero.astro';
 import CatalogCard from '../../components/catalog/CatalogCard.astro';
 import CatalogCrossBand from '../../components/catalog/CatalogCrossBand.astro';
@@ -7,6 +8,7 @@ import CatalogFilterBar from '../../components/catalog/CatalogFilterBar.astro';
 import CatalogHeroMeta from '../../components/catalog/CatalogHeroMeta.astro';
 import CatalogStats from '../../components/catalog/CatalogStats.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { resourceArt, workflowArtFor } from '../../data/visuals';
 import { catalogs, countBy, statusTone } from '../../lib/catalog';
 
 const workflows = (await getCollection('workflows'))
@@ -53,17 +55,21 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/workflows/
       <a class="ds-btn" href="#catalog">Browse {workflows.length} workflows <span aria-hidden="true">↓</span></a>
       {otherCatalogs.map((catalog) => <a class="ds-btn ds-btn--ghost" href={catalog.href}>{catalog.title}</a>)}
     </CatalogHeroMeta>
-    <CatalogStats
-      slot="aside"
-      label="Workflows by status"
-      items={[
-        { value: workflows.length, label: 'Workflows' },
-        { value: byStatus.get('Live') ?? 0, label: 'Live', tone: 'live' },
-        { value: byStatus.get('Internal') ?? 0, label: 'Internal', tone: 'info' },
-        { value: byStatus.get('Draft') ?? 0, label: 'Draft', tone: 'warn' },
-      ]}
-      caption={`${installableNow} of ${workflows.length} are installable now. The rest are reviewed as prompts or designs until real artifacts exist.`}
-    />
+    <div slot="aside" class="cat-hero-aside">
+      <div class="cat-hero-art">
+        <AnimatedArt {...resourceArt('workflow-packs')} variant="hero" loading="eager" fetchpriority="high" />
+      </div>
+      <CatalogStats
+        label="Workflows by status"
+        items={[
+          { value: workflows.length, label: 'Workflows' },
+          { value: byStatus.get('Live') ?? 0, label: 'Live', tone: 'live' },
+          { value: byStatus.get('Internal') ?? 0, label: 'Internal', tone: 'info' },
+          { value: byStatus.get('Draft') ?? 0, label: 'Draft', tone: 'warn' },
+        ]}
+        caption={`${installableNow} of ${workflows.length} are installable now. The rest are reviewed as prompts or designs until real artifacts exist.`}
+      />
+    </div>
   </PageHero>
 
   <section class="ds-shell cat-catalog" id="catalog" aria-labelledby="catalog-title">
@@ -82,6 +88,7 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/workflows/
             title={workflow.data.title}
             tagline={workflow.data.tagline}
             summary={workflow.data.summary}
+            art={workflowArtFor(workflow.id)}
             badges={[
               { label: workflow.data.status, tone: statusTone(workflow.data.status) },
               { label: workflow.data.category, tone: 'plain' },
@@ -118,6 +125,8 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/workflows/
 </SiteLayout>
 
 <style>
+  .cat-hero-aside { display: grid; gap: 16px; justify-items: center; }
+  .cat-hero-art { width: min(100%, 280px); }
   .cat-catalog { scroll-margin-top: var(--chrome-top); }
   .cat-catalog-head p { max-width: 44rem; margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
   .cat-grid { gap: 18px; }

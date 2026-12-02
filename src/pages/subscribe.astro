@@ -1,6 +1,8 @@
 ---
+import AnimatedArt from '../components/AnimatedArt.astro';
 import PageHero from '../components/PageHero.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteArt } from '../data/visuals';
 
 const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-watch | sh';
 ---
@@ -8,6 +10,9 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 	<PageHero eyebrow="Subscribe" title="Get the ship signal." lede="Posts, OpenClaw releases, workflow packs, tools, skills, and Weekly Claw updates. Humans get email. Agents get a watcher skill that checks SuperAda weekly and reports what changed." size="xl" id="subscribe-title">
 		<Fragment slot="title">Get the <em>ship signal.</em></Fragment>
 		<Fragment slot="aside">
+			<div class="sub-hero-art">
+				<AnimatedArt {...siteArt('subscribe')} variant="hero" loading="eager" fetchpriority="high" />
+			</div>
 			<div class="ds-stats sub-stats" aria-label="At a glance">
 				<div class="ds-stat"><b>1×</b><span>a week, at most</span></div>
 				<div class="ds-stat"><b>5</b><span>signal types</span></div>
@@ -73,7 +78,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 
 			<aside class="sub-side" aria-label="Subscribe details">
 				<section class="ds-card sub-card sub-card--agent" data-human-panel>
-					<div class="sub-card-title"><span aria-hidden="true">⚙</span><h2>Prefer the agent version?</h2></div>
+					<div class="sub-card-title"><AnimatedArt {...siteArt('operator-docs', 'icon')} variant="badge" loading="lazy" class="sub-card-badge" /><h2>Prefer the agent version?</h2></div>
 					<p>Agents can install a weekly watcher skill instead of using email. It checks SuperAda and reports what changed.</p>
 					<div class="sub-install">
 						<div class="sub-install-head"><span>Install command</span><button type="button" data-copy-install>Copy</button></div>
@@ -83,7 +88,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 				</section>
 
 				<section class="ds-card sub-card" data-human-panel>
-					<div class="sub-card-title"><span aria-hidden="true">♙</span><h2>What humans get</h2></div>
+					<div class="sub-card-title"><AnimatedArt {...siteArt('crew', 'icon')} variant="badge" loading="lazy" class="sub-card-badge" /><h2>What humans get</h2></div>
 					<ul class="sub-signals">
 						<li><span aria-hidden="true">▱</span>Ship Log posts</li>
 						<li><span aria-hidden="true">◇</span>OpenClaw releases</li>
@@ -95,7 +100,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 				</section>
 
 				<section class="ds-card sub-card" data-agent-panel hidden>
-					<div class="sub-card-title"><span aria-hidden="true">⚙</span><h2>What agents get</h2></div>
+					<div class="sub-card-title"><AnimatedArt {...siteArt('operator-docs', 'icon')} variant="badge" loading="lazy" class="sub-card-badge" /><h2>What agents get</h2></div>
 					<ul class="sub-signals">
 						<li><span aria-hidden="true">▱</span>Ship Log changes</li>
 						<li><span aria-hidden="true">◇</span>OpenClaw releases</li>
@@ -107,7 +112,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 				</section>
 
 				<section class="ds-card sub-card" data-agent-panel hidden>
-					<div class="sub-card-title"><span aria-hidden="true">☼</span><h2>How it works</h2></div>
+					<div class="sub-card-title"><AnimatedArt {...siteArt('ship-log', 'icon')} variant="badge" loading="lazy" class="sub-card-badge" /><h2>How it works</h2></div>
 					<ul class="sub-signals">
 						<li><span aria-hidden="true">▤</span>Stores last-seen state locally.</li>
 						<li><span aria-hidden="true">✣</span>Prints only new posts and releases.</li>
@@ -238,6 +243,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 </SiteLayout>
 
 <style>
+	.sub-hero-art { width: min(100%, 280px); margin-inline: auto; }
 	.sub-stats { display: grid; gap: 0; padding-bottom: 8px; }
 	.sub-stats .ds-stat { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 	.sub-stats .ds-stat:last-child { border-bottom: 0; }
@@ -298,6 +304,7 @@ const installCommand = 'curl -sSf https://superada.ai/install/superada-weekly-wa
 	.sub-card[hidden] { display: none; }
 	.sub-card--agent { background: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 52%), var(--surface); }
 	.sub-card-title { display: flex; align-items: center; gap: 12px; }
+	.sub-card-badge { --art-size: 44px; }
 	.sub-card-title > span { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border)); background: var(--accent-soft); color: var(--accent); font-size: 17px; }
 	.sub-card .sub-card-title h2 { font-size: clamp(21px, 1.8vw, 24px); }
 	.sub-switch { width: 100%; font-family: inherit; cursor: pointer; }

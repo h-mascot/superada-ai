@@ -13,7 +13,7 @@ import CatalogRelated from '../../components/catalog/CatalogRelated.astro';
 import CatalogRows from '../../components/catalog/CatalogRows.astro';
 import CatalogSteps from '../../components/catalog/CatalogSteps.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { publishedSkills, skillMap, skillThumbnailFor, skillTint } from '../../data/skills';
+import { publishedSkills, skillMap, skillStaticThumbnailFor, skillThumbnailFor, skillTint } from '../../data/skills';
 import { clawhubLinkFor, neighbours } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -76,7 +76,10 @@ const moreSkills = neighbours(sorted, sorted.findIndex((entry) => entry.href ===
       {clawhubLink && <a class="ds-btn ds-btn--ghost" href={clawhubLink}>Open on ClawHub</a>}
     </CatalogHeroMeta>
     <figure slot="aside" class="sk-detail-art" data-tint={skillTint[skill.category]} aria-hidden="true">
-      <img src={skillThumbnailFor(skill)} width="660" height="440" alt="" loading="eager" fetchpriority="high" decoding="async" />
+      <picture class="sk-detail-picture">
+        <source srcset={skillThumbnailFor(skill)} type="image/webp" media="(prefers-reduced-motion: no-preference)" />
+        <img src={skillStaticThumbnailFor(skill)} width="660" height="440" alt="" loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
     </figure>
   </PageHero>
 
@@ -182,6 +185,7 @@ const moreSkills = neighbours(sorted, sorted.findIndex((entry) => entry.href ===
 
 <style>
   .sk-detail-art { position: relative; margin: 0; display: grid; place-items: center; aspect-ratio: 3 / 2; width: 100%; max-width: 520px; justify-self: end; padding: 7% 9% 5%; border-radius: var(--radius-xl); border: 1px solid color-mix(in srgb, var(--tint) 18%, var(--border)); background: radial-gradient(ellipse 70% 60% at 50% 72%, color-mix(in srgb, var(--tint) 20%, transparent), transparent 72%), color-mix(in srgb, var(--tint) 11%, var(--panel-soft)); }
+  .sk-detail-picture { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; }
   .sk-detail-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 18px 20px rgba(70, 45, 20, .18)) drop-shadow(0 3px 5px rgba(70, 45, 20, .1)); }
   :global(html[data-theme="current"]) .sk-detail-art, :global(html[data-theme="neon"]) .sk-detail-art { background: radial-gradient(ellipse 70% 60% at 50% 72%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 72%), color-mix(in srgb, var(--tint) 8%, var(--panel-soft)); }
   :global(html[data-theme="current"]) .sk-detail-art img, :global(html[data-theme="neon"]) .sk-detail-art img { filter: drop-shadow(0 20px 22px rgba(0, 0, 0, .55)) drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }

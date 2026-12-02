@@ -25,7 +25,10 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/skills/');
       </nav>
     </div>
     <figure class="sk-hero-art" aria-hidden="true">
-      <img src="/images/skills/hero-skills.webp" width="1200" height="800" alt="" loading="eager" fetchpriority="high" decoding="sync" />
+      <picture class="sk-hero-picture">
+        <source srcset="/images/skills/hero-skills.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)" />
+        <img src="/images/skills/hero-skills-static.webp" width="960" height="640" alt="" loading="eager" fetchpriority="high" decoding="sync" />
+      </picture>
     </figure>
   </header>
 
@@ -98,6 +101,7 @@ const otherCatalogs = catalogs.filter((catalog) => catalog.href !== '/skills/');
   .sk-hero-links a:hover { color: var(--accent); }
   .sk-hero-links a:hover span { transform: translateX(3px); }
   .sk-hero-art { margin: 0; display: grid; place-items: center; }
+  .sk-hero-picture { display: grid; place-items: center; width: 100%; }
   .sk-hero-art img { display: block; width: 100%; max-width: 640px; height: auto; filter: drop-shadow(0 26px 30px rgba(70, 45, 20, .16)) drop-shadow(0 4px 6px rgba(70, 45, 20, .08)); }
   :global(html[data-theme="current"]) .sk-hero-art img, :global(html[data-theme="neon"]) .sk-hero-art img { filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .55)) drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
 
