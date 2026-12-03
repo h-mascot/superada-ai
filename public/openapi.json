@@ -28,6 +28,10 @@
     {
       "name": "Benchmarks",
       "description": "Read public benchmark and model registry data."
+    },
+    {
+      "name": "Discovery",
+      "description": "Machine-readable site discovery and update manifests."
     }
   ],
   "paths": {
@@ -2567,6 +2571,28 @@
         "x-canonical-versioned-path": "/api/v1/workload-readiness",
         "description": "Canonical v1 path: /api/v1/workload-readiness."
       }
+    },
+    "/.well-known/herald-site.json": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Get static Herald Labs site update manifest",
+        "description": "Build-time static JSON manifest describing SuperAda's canonical metadata, deterministic semantic contentHash, visualRevision, dynamic counts, latest milestones, latest Ship Log posts, versioned/featured skills, highlights, and feed URLs.",
+        "operationId": "getHeraldSiteManifest",
+        "responses": {
+          "200": {
+            "description": "Static Herald Labs site update manifest JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeraldSiteManifest"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2784,6 +2810,277 @@
             "items": true
           }
         ]
+      },
+      "HeraldSiteManifest": {
+        "type": "object",
+        "description": "Static build-time Herald Labs site update manifest.",
+        "required": [
+          "schemaVersion",
+          "slug",
+          "name",
+          "canonicalUrl",
+          "status",
+          "tagline",
+          "contentHash",
+          "updatedAt",
+          "visualRevision",
+          "counts",
+          "feeds",
+          "highlights",
+          "latestMilestones",
+          "latestPosts",
+          "latestSkills"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "enum": [
+              "superada"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "SuperAda"
+            ]
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "live"
+            ]
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Deterministic SHA-256 hex digest computed strictly over semantic manifest fields."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deterministic ISO UTC timestamp of the most recent semantic content item."
+          },
+          "visualRevision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{12}$",
+            "description": "Deterministic short hash derived from site visual and animated asset manifests."
+          },
+          "counts": {
+            "type": "object",
+            "required": [
+              "posts",
+              "skills",
+              "workflows",
+              "plugins",
+              "milestones"
+            ],
+            "properties": {
+              "posts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "skills": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "workflows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "plugins": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "milestones": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "feeds": {
+            "type": "object",
+            "required": [
+              "rss",
+              "llms",
+              "sitemap"
+            ],
+            "properties": {
+              "rss": {
+                "type": "string",
+                "format": "uri"
+              },
+              "llms": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sitemap": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "kind",
+                "summary",
+                "url"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "latestMilestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "date",
+                "title",
+                "summary"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "latestPosts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "slug",
+                "url",
+                "pubDate",
+                "author",
+                "tags",
+                "summary"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "pubDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "author": {
+                  "type": "string",
+                  "enum": [
+                    "ada",
+                    "book",
+                    "spock"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "summary": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "latestSkills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slug",
+                "title",
+                "category",
+                "version",
+                "updatedDate",
+                "url"
+              ],
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updatedDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "headers": {

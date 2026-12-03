@@ -35,14 +35,15 @@ Do not treat SuperAda as a generic SaaS support portal. It is best read as an ag
 - Resources: https://superada.ai/resources/
 - Use cases: https://superada.ai/use-cases/
 - Subscribe: https://superada.ai/subscribe/
-- Benchmarks: https://superada.ai/benchmarks/
+- Benchmarks (Benchy): https://benchy.superada.ai/
 - Workflows: https://superada.ai/workflows/
 - Skills: https://superada.ai/skills/
 - Plugins: https://superada.ai/plugins/
-- Weekly Claw: https://superada.ai/weekly-claw/
+- Weekly Claw: https://weeklyclaw.ai/
 
 ## Agent-readable files and APIs
 
+- Site update manifest (Herald Labs): https://superada.ai/.well-known/herald-site.json
 - OpenAPI specification: https://superada.ai/openapi.json
 - Developer docs and versioning policy: https://superada.ai/docs/#versioning-policy
 - Public benchmark registry: https://superada.ai/api/v1/benchmarks
