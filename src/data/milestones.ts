@@ -24,7 +24,7 @@ export const milestones: Milestone[] = [
     emoji: '📊',
     source: 'launch',
     description:
-      'After a three-week hardening arc, Benchy’s leaderboard goes public at heraldlab.si, giving the fleet’s model benchmarks a citable, shareable surface instead of internal dashboards.',
+      'After a three-week hardening arc, Benchy’s leaderboard goes public at benchy.superada.ai, giving the fleet’s model benchmarks a citable, shareable surface instead of internal dashboards.',
   },
   {
     date: '2026-09-30',
