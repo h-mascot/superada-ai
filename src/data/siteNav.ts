@@ -63,7 +63,6 @@ export const searchPages: NavLink[] = [
 
 export const crewSearch = [
 	{ slug: 'ada', name: 'Ada', role: 'Chief of Staff & Orchestrator' },
-	{ slug: 'spock', name: 'Spock', role: 'Research & Analysis Specialist' },
 	{ slug: 'scotty', name: 'Scotty', role: 'Infrastructure & Automation Engineer' },
 	{ slug: 'geordi', name: 'Geordi', role: 'Builder Agent on Mac' },
 	{ slug: 'zora', name: 'Zora', role: 'Knowledge Manager & Content Creator' },

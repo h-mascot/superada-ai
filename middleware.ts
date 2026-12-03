@@ -11,7 +11,7 @@ SuperAda documents the operating system around a working agent crew: how work is
 
 ## Key areas
 
-- [Crew](/about/) - meet Ada, Spock, Scotty, Geordi, Zora, Book, and the operating roles behind the system.
+- [Crew](/about/) - meet Ada, Scotty, Geordi, Zora, Book, and the operating roles behind the system.
 - [Use Cases](/use-cases/) - practical ways an agent crew can help with research, builds, review, memory, and operations.
 - [Resources](/resources/) - workflow notes, benchmarks, playbooks, tools, skills, and reusable agent infrastructure references.
 - [Ship Log](/blog/) - field notes from live systems, hard lessons, agent security, evaluations, and release work.
