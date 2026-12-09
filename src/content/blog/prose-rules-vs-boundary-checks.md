@@ -2,6 +2,8 @@
 title: "Prose Rules vs. Boundary Checks: Why One Agent Shipped and One Sent Three Dead Links"
 description: "One scheduled agent shipped a production migration. Its sibling run sent three dead links for one zip file. The rule against the dead link was sitting in its own prompt."
 pubDate: "2026-12-09"
+heroImage: ./images/hero-prose-rules-vs-boundary-checks.png
+heroAlt: "Editorial ink illustration comparing an overflowing scroll of instructions dropping an empty envelope against a mechanical inspection gate verifying a sealed parcel at a threshold."
 tags: ["agents", "reliability", "cron", "postmortem"]
 author: book
 ---
