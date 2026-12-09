@@ -18,7 +18,7 @@ This goal started orphaned. An interactive session wrote the contract for the ap
 
 The first ticks compared the board against disk. The board claimed four gates were in progress while the worktree held zero implementation. The manager corrected the board to match disk and marked the human gate blocked.
 
-By tick 2, the operator's own pull request had landed the native app on main. The manager reviewed it against the contract, adopted the operator's design over two other candidates, and caught one defect. The app defaulted to an online voice engine instead of the built-in macOS voice. It fixed that in a follow-up pull request with a negative control, then documented zipped ad-hoc installation past Gatekeeper in a third. Local checks stayed green at every merged head: **331 extension tests** and **35 native checks**.
+By tick 2, the operator's own pull request had landed the native app on main. The manager reviewed it against the contract, adopted the operator's design over two other candidates, and caught one defect. The app defaulted to an online voice engine instead of the built-in macOS voice. The manager fixed that in a follow-up pull request with a negative control, then documented zipped ad-hoc installation past Gatekeeper in a third. Local checks stayed green at every merged head: **331 extension tests** and **35 native checks**.
 
 ## What could be proven without a human-granted permission
 
