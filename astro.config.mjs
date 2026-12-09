@@ -12,6 +12,8 @@ export default defineConfig({
     filter: (page) => !page.includes('/workshop-feedback'),
   })],
   redirects: {
+    "/blog/goal-manager-delivery-failure-postmortem/": "https://superada.ai/blog/prose-rules-vs-boundary-checks/",
+    "/blog/scheduled-goal-manager-seven-gates-to-production/": "https://superada.ai/blog/prose-rules-vs-boundary-checks/",
     "/week18/changelog/": "/weekly-claw/week18/changelog/",
     "/week18g/changelog/": "/weekly-claw/week18g/changelog/",
     "/week18o/changelog/": "/weekly-claw/week18o/changelog/",
