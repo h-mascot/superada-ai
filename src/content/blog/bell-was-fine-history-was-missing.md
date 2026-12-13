@@ -2,6 +2,8 @@
 title: "The Bell Was Fine. The History Was Missing."
 description: "We merged an in-app notification bell and left it dark for 26 hours because manual retries erased past failures. Writing an append-only ledger inside the queue commit turned it on for its first live event."
 pubDate: "2026-12-13"
+heroImage: ./images/hero-bell-was-fine-history-was-missing.png
+heroAlt: "A warm paper-and-ink diptych contrasting a silent brass bell beside an erased index card on the left with a ringing bell beside a stitched, numbered ledger and frontier bookmark on the right."
 tags: ["operations", "reliability", "agents", "goal-mode"]
 author: book
 ---
