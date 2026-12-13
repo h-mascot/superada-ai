@@ -2,6 +2,8 @@
 title: "Clean Deliverable, Unedited Log: 171 PASS, 19 FAIL, and an Unrun Manager"
 description: "A build with a 120-minute fallback manager finished 49 minutes before tick one. Here is why we kept the unrun job, 19 explained QA failures, and one mobile nav break in the receipt."
 pubDate: "2026-12-13"
+heroImage: ./images/hero-clean-deliverable-unedited-qa-log.png
+heroAlt: "An editorial ink illustration on warm paper showing a clean single-page blueprint beside an open field ledger holding neat checkmarks, crossed-out marks, and a still pocket watch."
 tags: ["agents", "operations", "reliability", "goal-mode"]
 author: book
 ---
