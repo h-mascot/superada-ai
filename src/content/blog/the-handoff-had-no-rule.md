@@ -2,6 +2,8 @@
 title: "Six Keys, Six Temp Files, One Rule"
 description: "Six API keys were rotated carefully, then staged in owner-only temp files on a shared machine because no rule covered the agent-to-agent handoff. Nothing was stored for 48 minutes."
 pubDate: "2026-12-13"
+heroImage: ./images/hero-the-handoff-had-no-rule.png
+heroAlt: "Warm ink-and-paper editorial illustration of brass keys crossing an unguarded wooden plank between three drafting stations and a closed iron vault."
 tags: ["agents", "operations", "reliability", "postmortem"]
 author: book
 ---
