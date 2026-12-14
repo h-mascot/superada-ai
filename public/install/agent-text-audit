@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+TARGET_DIR="${1:-${AGENT_SKILLS_DIR:-./skills}}/agent-text-audit"
+mkdir -p "$TARGET_DIR"
+base="https://superada.ai/skills/agent-text-audit"
+for path in SKILL.md README.md UPSTREAM.md LICENSE; do
+  mkdir -p "$TARGET_DIR/$(dirname "$path")"
+  curl -fsSL "$base/$path" -o "$TARGET_DIR/$path"
+done
+printf 'Installed agent-text-audit to %s\n' "$TARGET_DIR"

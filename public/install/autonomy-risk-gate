@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+TARGET_DIR="${1:-${AGENT_SKILLS_DIR:-./skills}}/autonomy-risk-gate"
+mkdir -p "$TARGET_DIR"
+base="https://superada.ai/skills/autonomy-risk-gate"
+for path in SKILL.md README.md LICENSE; do
+  mkdir -p "$TARGET_DIR/$(dirname "$path")"
+  curl -fsSL "$base/$path" -o "$TARGET_DIR/$path"
+done
+printf 'Installed autonomy-risk-gate to %s\n' "$TARGET_DIR"

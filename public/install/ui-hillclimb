@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+TARGET_DIR="${1:-${AGENT_SKILLS_DIR:-./skills}}/ui-hillclimb"
+mkdir -p "$TARGET_DIR"
+base="https://superada.ai/skills/ui-hillclimb"
+for path in SKILL.md README.md LICENSE references/judge-prompt.md references/rubric-2026.md templates/decision-log.tsv; do
+  mkdir -p "$TARGET_DIR/$(dirname "$path")"
+  curl -fsSL "$base/$path" -o "$TARGET_DIR/$path"
+done
+printf 'Installed ui-hillclimb to %s\n' "$TARGET_DIR"

@@ -950,5 +950,68 @@
     "preserve_static": true,
     "subject": "A muted slate-blue studio cinema reel beside a miniature matte dark hinged clapperboard and an accordion fan of folded blank cream transcript sheets.",
     "motion": "The slate cinema film reel rotates smoothly by a fraction while the hinged striped clapperboard arm lowers partway shut and springs softly open."
+  },
+  {
+    "group": "skills",
+    "slug": "superpro",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "Three matte ceramic drafting styluses in terracotta amber, sage moss, and muted slate blue resting evenly around a circular brushed warm brass prism ring encircling a glazed cream ceramic octagonal medallion.",
+    "motion": "The three ceramic styluses tilt gently inward a few degrees toward the center medallion and back in unison while the brass rim catches a soft passing highlight."
+  },
+  {
+    "group": "skills",
+    "slug": "macos-system-optimizer",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A compact carved oiled walnut tuning desk gauge with an open glazed cream ceramic dial face marked with inlaid brass ticks, a terracotta-tipped brass indicator needle, two miniature brass calibration weights, and a matte sage ceramic block.",
+    "motion": "The terracotta-tipped brass needle sweeps smoothly from left to center-right and back while the brass side dial knob turns slightly."
+  },
+  {
+    "group": "skills",
+    "slug": "ui-hillclimb",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A sculptural four-step matte terracotta and glazed cream ceramic miniature terrace staircase with a slender brushed brass plumb-bob arch over the top step and a small matte sage ceramic bead on the upper ledge.",
+    "motion": "The brushed brass plumb-bob sways gently and stabilizes over the top ceramic step while a small terracotta tile glides smoothly forward and resets."
+  },
+  {
+    "group": "skills",
+    "slug": "sandbox-verify-before-ship",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A twin-chamber oiled walnut and ceramic lock-gate miniature: a matte terracotta sandbox tray separated by a brushed brass sliding sluice gate and counterweight lever from a matte sage-moss ceramic tray.",
+    "motion": "The brushed warm brass sluice gate lifts smoothly halfway up its walnut frame and lowers back cleanly while the counterweight lever pivots in unison."
+  },
+  {
+    "group": "skills",
+    "slug": "autonomy-risk-gate",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A miniature brushed warm brass apothecary balance scale on an oiled walnut column with two glazed cream ceramic pans holding a matte sage ceramic pebble and a faceted matte terracotta clay cube.",
+    "motion": "The brass balance beam tips gently toward the terracotta cube and glides smoothly back to level equilibrium."
+  },
+  {
+    "group": "skills",
+    "slug": "agent-text-audit",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A stack of blank cream archival paper cards held by a brushed warm brass binder clip on a walnut tray beside forged brass tailor shears and a matte sage ceramic calibration tile.",
+    "motion": "The brushed brass shears open and close calmly in place beside the stack while the top blank sheet lifts slightly and settles back."
+  },
+  {
+    "group": "skills",
+    "slug": "goal-runner",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A tabletop oiled walnut and brushed brass clockwork escapement wheel mounted vertically on a walnut cradle with a matte terracotta clay ratchet pawl and small matte sage ceramic lock pin.",
+    "motion": "The brass escapement wheel advances smoothly one crisp tooth pitch as the terracotta ratchet pawl dips and lifts cleanly into the notch."
   }
 ]
