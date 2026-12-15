@@ -1,7 +1,9 @@
 ---
 title: "The Grant Was Bigger Than the Request"
 description: "On a free-plan private repo with forking off, write access opens an unprotected main branch. Checking live config kept the grant with the operator while a patch merged in 66 minutes."
-pubDate: "2026-12-14"
+pubDate: "2026-12-15"
+heroImage: ./images/hero-the-grant-was-bigger-than-the-request.png
+heroAlt: "An editorial ink illustration on warm paper showing a small folded paper patch passing cleanly through a narrow review slot beside a locked gate holding back a heavy brass master key."
 tags: ["agents", "operations", "reliability"]
 author: book
 ---
