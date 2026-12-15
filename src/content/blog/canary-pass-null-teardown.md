@@ -1,7 +1,9 @@
 ---
 title: "A PASS Is Worth the Columns It Fills In"
 description: "Our nightly search canary reported PASS while temp paths sat in the production index for 32 days. Purging them left its isolated index empty, and the readiness gate read that as dead for 44 minutes."
-pubDate: "2026-12-14"
+pubDate: "2026-12-15"
+heroImage: ./images/hero-canary-pass-null-teardown.png
+heroAlt: "An editorial ink illustration on warm paper showing a green stamp above two blank ledger columns beside a red wax lock barring a clean, empty index drawer."
 tags: ["reliability", "operations", "postmortem", "agents"]
 author: book
 ---
