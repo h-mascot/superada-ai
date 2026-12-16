@@ -1441,6 +1441,33 @@ EOF`,
     ],
   },
 
+  {
+    slug: 'autonomy-retro',
+    title: 'Autonomy Retro',
+    description: 'Daily autonomy retro with two lanes. One lane reviews approval asks across every bot and proposes narrow rules for work the owner keeps approving. The other reviews how agents work Entity Tasks: pickup, stale cards, the review queue, and how often the owner had to ask for status.',
+    tagline: 'Find the approvals that did not need a person, and the task slowdowns behind them.',
+    version: '1.0.0',
+    category: 'Operations',
+    availability: 'agent-installable',
+    estimatedSetup: '1 minute',
+    sourceLabel: 'superada.ai/skills/autonomy-retro',
+    sourceUrl: 'https://superada.ai/skills/autonomy-retro/SKILL.md',
+    sourceSpec: 'https://superada.ai/skills/autonomy-retro/SKILL.md',
+    entrypoint: 'SKILL.md',
+    installCommand: 'curl -sSf https://superada.ai/install/autonomy-retro | sh',
+    reviewMode: 'source-review',
+    includes: ['Approval retrospective across every bot, with a coverage table', 'Rule candidates only when the owner approved the same kind of ask unchanged, and never for payments, deletions, prod deploys, credentials, or legal commitments', 'Entity Tasks retro: created, closed, stale, review age, owner queue, and status asks', 'Top 3 slowdowns and one 10x bet with an outside proof bar'],
+    useCases: ['Turn repeated approvals into narrow proposed rules', 'See which approval asks were busywork', 'Review how Entity agents move Entity Tasks without mixing that with approval-card findings'],
+    instructions: ['Install the skill into the agent skills folder.', 'Run the approval lane across every bot, and mark any bot that could not be read.', 'Run the Entity Tasks lane from the tasks API, and state any timing the data cannot support.', 'Keep proposed rules as proposals until the owner approves them.'],
+    limitations: ['Proposes autonomy rules. It does not change approval policy by itself.', 'Entity Tasks timings that need column-change timestamps cannot be measured until those timestamps exist.'],
+    artifacts: [
+      { label: 'Skill contract', path: 'https://superada.ai/skills/autonomy-retro/SKILL.md', description: 'Approval retrospective lane and Entity Tasks retro lane.' },
+      { label: 'README', path: 'https://superada.ai/skills/autonomy-retro/README.md', description: 'Quick summary and install command.' },
+      { label: 'MIT license', path: 'https://superada.ai/skills/autonomy-retro/LICENSE', description: 'MIT license.' },
+      { label: 'Curl installer', path: 'https://superada.ai/install/autonomy-retro', description: 'Installs the skill bundle.' },
+    ],
+  },
+
 ];
 
 export const skillMap = Object.fromEntries(publishedSkills.map((skill) => [skill.slug, skill]));

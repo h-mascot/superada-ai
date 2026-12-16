@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+TARGET_DIR="${1:-${AGENT_SKILLS_DIR:-./skills}}/autonomy-retro"
+mkdir -p "$TARGET_DIR"
+base="https://superada.ai/skills/autonomy-retro"
+for path in SKILL.md README.md LICENSE; do
+  mkdir -p "$TARGET_DIR/$(dirname "$path")"
+  curl -fsSL "$base/$path" -o "$TARGET_DIR/$path"
+done
+printf 'Installed autonomy-retro to %s\n' "$TARGET_DIR"

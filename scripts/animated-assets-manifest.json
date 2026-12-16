@@ -1013,5 +1013,14 @@
     "variant": "card",
     "subject": "A tabletop oiled walnut and brushed brass clockwork escapement wheel mounted vertically on a walnut cradle with a matte terracotta clay ratchet pawl and small matte sage ceramic lock pin.",
     "motion": "The brass escapement wheel advances smoothly one crisp tooth pitch as the terracotta ratchet pawl dips and lifts cleanly into the notch."
+  },
+  {
+    "group": "skills",
+    "slug": "autonomy-retro",
+    "mode": "create",
+    "out_dir": "public/images/skills",
+    "variant": "card",
+    "subject": "A miniature oiled walnut writing desk holding a thick cream archival paper ledger, a matte terracotta clay pencil, and a small brushed warm brass magnifying glass resting on the open page.",
+    "motion": "The brass magnifying glass slides a short distance across the cream ledger page and returns to its starting spot."
   }
 ]
