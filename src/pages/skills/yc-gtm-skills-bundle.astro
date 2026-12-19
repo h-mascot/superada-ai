@@ -1,0 +1,249 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import CatalogHeroMeta from '../../components/catalog/CatalogHeroMeta.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { ycGtmSkills } from '../../data/ycGtmBundle';
+---
+
+<SiteLayout
+  title="YC Go-To-Market Skills Bundle — Skills"
+  description="Eleven YC partner go-to-market playbooks as agent skills, shared with the YC community. Summaries are public; install is password-gated."
+>
+  <PageHero eyebrow="Skills bundle · Password-gated" title="YC Go-To-Market Skills Bundle" lede="Eleven YC partner playbooks for selling, outreach, pricing, customer discovery, metrics, pivots, and launches, packaged as agent skills and shared with the YC community." size="md">
+    <CatalogHeroMeta
+      badges={[
+        { label: '11 skills', tone: 'plain' },
+        { label: 'Password-gated', tone: 'accent' },
+        { label: 'YC community', tone: 'plain' },
+      ]}
+    >
+      <button type="button" class="ds-btn" data-yc-install="all">Install All 11 Skills</button>
+      <a class="ds-btn ds-btn--ghost" href="/skills/">Back to skills</a>
+    </CatalogHeroMeta>
+  </PageHero>
+
+  <section class="ds-shell yc-bundle" aria-labelledby="yc-bundle-title">
+    <div class="yc-bundle-head">
+      <div>
+        <span class="ds-eyebrow">In this bundle</span>
+        <h2 class="yc-bundle-title" id="yc-bundle-title">The 11 skills</h2>
+      </div>
+      <p class="yc-session" data-yc-session hidden>
+        <span>Unlocked for this visit.</span>
+        <button type="button" class="yc-lock" data-yc-lock>Lock</button>
+      </p>
+    </div>
+    <p class="yc-bundle-note">Install asks for the bundle passphrase, then gives you a one-line install command that expires after 15 minutes. Files install into <code>~/.cursor/skills/</code> by default, or set <code>SKILLS_DIR</code>.</p>
+
+    <ol class="yc-grid">
+      {ycGtmSkills.map((skill, index) => (
+        <li class="yc-card">
+          <div class="yc-card-top">
+            <span class="yc-card-num">{String(index + 1).padStart(2, '0')}</span>
+            <code class="yc-card-slug">{skill.slug}</code>
+          </div>
+          <h3 class="yc-card-title">{skill.name}</h3>
+          <p class="yc-card-desc">{skill.summary}</p>
+          <div class="yc-card-foot">
+            <button type="button" class="ds-btn ds-btn--ghost yc-card-btn" data-yc-install={skill.slug} aria-label={'Install ' + skill.name}>Install</button>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <dialog class="yc-dialog" data-yc-dialog aria-labelledby="yc-dialog-title">
+    <form method="dialog" class="yc-dialog-form" data-yc-form>
+      <div class="yc-dialog-head">
+        <span class="ds-eyebrow">Password-gated bundle</span>
+        <button type="button" class="yc-dialog-close" data-yc-close aria-label="Close">×</button>
+      </div>
+      <h2 class="yc-dialog-title" id="yc-dialog-title" data-yc-dialog-title>Install</h2>
+
+      <div data-yc-step="password">
+        <label class="yc-label" for="yc-passphrase">Bundle passphrase</label>
+        <input class="yc-input" id="yc-passphrase" name="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required data-yc-password />
+        <p class="yc-help">Shared with the YC community. Ask Henry if you do not have it.</p>
+        <p class="yc-error" data-yc-error role="alert" hidden></p>
+        <div class="yc-actions">
+          <button type="submit" class="ds-btn" data-yc-submit>Unlock</button>
+        </div>
+      </div>
+
+      <div data-yc-step="result" hidden>
+        <p class="yc-help">Run this in your terminal. It expires in 15 minutes (<span data-yc-expiry></span>).</p>
+        <pre class="yc-command"><code data-yc-command></code></pre>
+        <p class="yc-error" data-yc-copy-status role="status" hidden></p>
+        <div class="yc-actions">
+          <button type="button" class="ds-btn" data-yc-copy>Copy install command</button>
+          <button type="button" class="ds-btn ds-btn--ghost" data-yc-close>Done</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</SiteLayout>
+
+<script is:inline>
+  (() => {
+    const dialog = document.querySelector('[data-yc-dialog]');
+    if (!dialog || dialog.dataset.ready) return;
+    dialog.dataset.ready = '';
+    const KEY = 'yc-gtm-bundle-passphrase';
+    const form = dialog.querySelector('[data-yc-form]');
+    const input = dialog.querySelector('[data-yc-password]');
+    const errorEl = dialog.querySelector('[data-yc-error]');
+    const titleEl = dialog.querySelector('[data-yc-dialog-title]');
+    const stepPassword = dialog.querySelector('[data-yc-step="password"]');
+    const stepResult = dialog.querySelector('[data-yc-step="result"]');
+    const commandEl = dialog.querySelector('[data-yc-command]');
+    const expiryEl = dialog.querySelector('[data-yc-expiry]');
+    const submitBtn = dialog.querySelector('[data-yc-submit]');
+    const copyBtn = dialog.querySelector('[data-yc-copy]');
+    const sessionEl = document.querySelector('[data-yc-session]');
+    const names = {};
+    document.querySelectorAll('[data-yc-install]').forEach((btn) => {
+      const card = btn.closest('.yc-card');
+      names[btn.dataset.ycInstall] = card ? card.querySelector('.yc-card-title').textContent : 'all 11 skills';
+    });
+    let target = 'all';
+
+    const stored = () => { try { return sessionStorage.getItem(KEY) || ''; } catch { return ''; } };
+    const remember = (value) => { try { sessionStorage.setItem(KEY, value); } catch {} };
+    const forget = () => { try { sessionStorage.removeItem(KEY); } catch {} };
+    const refreshSession = () => { if (sessionEl) sessionEl.hidden = !stored(); };
+
+    const showError = (message) => { errorEl.textContent = message; errorEl.hidden = !message; };
+
+    const showPasswordStep = () => {
+      stepPassword.hidden = false;
+      stepResult.hidden = true;
+      showError('');
+    };
+
+    const showResult = (data) => {
+      stepPassword.hidden = true;
+      stepResult.hidden = false;
+      commandEl.textContent = data.installCommand;
+      const when = new Date(data.expiresAt);
+      expiryEl.textContent = isNaN(when) ? 'in 15 minutes' : 'at ' + when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      copyBtn.textContent = 'Copy install command';
+    };
+
+    const unlock = async (password, fromStored) => {
+      submitBtn.disabled = true;
+      showError('');
+      try {
+        const response = await fetch('/api/yc-gtm/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, target }),
+          cache: 'no-store',
+        });
+        let data = {};
+        try { data = await response.json(); } catch {}
+        if (response.ok && data.installCommand) {
+          remember(password);
+          refreshSession();
+          showResult(data);
+          return;
+        }
+        if (fromStored) forget();
+        refreshSession();
+        showPasswordStep();
+        if (response.status === 401) showError('That passphrase is not right. Try again.');
+        else if (response.status === 429) showError('Too many attempts. Wait a few minutes and try again.');
+        else if (response.status === 503) showError('Installs are not switched on yet. Check back soon.');
+        else showError('Could not unlock the bundle. Try again.');
+        input.focus();
+      } catch {
+        showPasswordStep();
+        showError('Network error. Check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    };
+
+    document.querySelectorAll('[data-yc-install]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        target = btn.dataset.ycInstall || 'all';
+        titleEl.textContent = target === 'all' ? 'Install all 11 skills' : 'Install ' + names[target];
+        showPasswordStep();
+        input.value = '';
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+        const saved = stored();
+        if (saved) unlock(saved, true);
+        else input.focus();
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const password = input.value.trim();
+      if (!password) { showError('Enter the bundle passphrase.'); return; }
+      unlock(password, false);
+    });
+
+    dialog.querySelectorAll('[data-yc-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('close', () => { input.value = ''; commandEl.textContent = ''; });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = commandEl.textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(commandEl);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyBtn.textContent = 'Selected, press copy';
+      }
+    });
+
+    const lockBtn = document.querySelector('[data-yc-lock]');
+    if (lockBtn) lockBtn.addEventListener('click', () => { forget(); refreshSession(); });
+    refreshSession();
+  })();
+</script>
+
+<style>
+  .yc-bundle { padding-top: clamp(20px, 3vw, 40px); padding-bottom: clamp(48px, 6vw, 96px); }
+  .yc-bundle-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+  .yc-bundle-title { margin-top: 8px; font: 500 clamp(30px, 3.6vw, 46px)/1 var(--font-display); letter-spacing: -.04em; color: var(--text); }
+  .yc-bundle-note { margin-top: 14px; max-width: 68ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .yc-bundle-note code, .yc-card-slug { font-family: var(--font-mono); font-size: .9em; }
+  .yc-session { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+  .yc-session[hidden] { display: none; }
+  .yc-lock { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+
+  .yc-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 640px) { .yc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .yc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+
+  .yc-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--text); }
+  .yc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .yc-card-num { color: var(--accent); font: 700 12px/1 var(--font-mono); letter-spacing: .12em; }
+  .yc-card-slug { color: var(--muted); overflow-wrap: anywhere; }
+  .yc-card-title { font: 500 clamp(20px, 1.7vw, 24px)/1.15 var(--font-display); letter-spacing: -.03em; }
+  .yc-card-desc { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .yc-card-foot { margin-top: auto; padding-top: 8px; }
+  .yc-card-btn { min-height: 42px; padding: 0 18px; }
+
+  .yc-dialog { width: min(560px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--panel); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+  .yc-dialog::backdrop { background: rgba(10, 6, 2, .55); backdrop-filter: blur(3px); }
+  .yc-dialog-form { display: grid; gap: 14px; padding: 24px; }
+  .yc-dialog-head { display: flex; align-items: center; justify-content: space-between; }
+  .yc-dialog-close { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .yc-dialog-title { font: 500 clamp(24px, 3vw, 32px)/1.1 var(--font-display); letter-spacing: -.03em; }
+  .yc-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 750; }
+  .yc-input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .yc-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .yc-help { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .yc-error { margin-top: 10px; color: #c2410c; font-size: 14px; font-weight: 650; }
+  :global(html[data-theme="current"]) .yc-error, :global(html[data-theme="neon"]) .yc-error { color: #fb923c; }
+  .yc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .yc-command { margin: 12px 0 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+  [hidden] { display: none !important; }
+</style>
