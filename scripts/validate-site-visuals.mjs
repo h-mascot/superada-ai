@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,6 +75,69 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+
+const blogDir = join(root, 'src/content/blog');
+const diagramFenceRe = /^```\s*(mermaid|graphviz|dot|plantuml|d2)\b/i;
+const rawMermaidBodyRe = /^\s*(flowchart|graph\s+(?:TD|LR|TB|RL|BT)|sequenceDiagram|stateDiagram(?:-v2)?|classDiagram|erDiagram|gantt|journey|mindmap)\b/;
+
+function listBlogFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...listBlogFiles(full));
+    } else if (/\.mdx?$/i.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const blogFiles = listBlogFiles(blogDir);
+const rawDiagrams = [];
+
+for (const file of blogFiles) {
+  const rel = file.slice(root.length + 1);
+  const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+  let inFence = false;
+  let fenceStartLine = 0;
+  let checkedFirstBodyLine = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!inFence && line.trimStart().startsWith('```')) {
+      inFence = true;
+      fenceStartLine = i + 1;
+      checkedFirstBodyLine = false;
+      const m = line.trimStart().match(diagramFenceRe);
+      if (m) {
+        rawDiagrams.push(`${rel}:${fenceStartLine}: raw \`\`\`${m[1]} code fence (Astro renders this as raw text; render to PNG/SVG in public/images/blog/ instead)`);
+        checkedFirstBodyLine = true;
+      }
+      continue;
+    }
+    if (inFence) {
+      if (line.trimStart().startsWith('```')) {
+        inFence = false;
+        continue;
+      }
+      if (!checkedFirstBodyLine && line.trim().length > 0) {
+        checkedFirstBodyLine = true;
+        if (rawMermaidBodyRe.test(line)) {
+          rawDiagrams.push(`${rel}:${fenceStartLine}: untagged code fence contains raw Mermaid syntax ("${line.trim().slice(0, 60)}")`);
+        }
+      }
+    }
+  }
+}
+
+if (rawDiagrams.length > 0) {
+  console.error('Raw diagram fence validation failed:');
+  for (const item of rawDiagrams) {
+    console.error(`- ${item}`);
+  }
+  process.exit(1);
+}
+
 console.log(
-  `Site visual validation passed (${siteKeys.length} site sets + ${resourceKeys.length} resource items + ${hubIconKeys.length} hub icons).`,
+  `Site visual validation passed (${siteKeys.length} site sets + ${resourceKeys.length} resource items + ${hubIconKeys.length} hub icons + ${blogFiles.length} blog posts checked for raw diagram fences).`,
 );
