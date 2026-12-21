@@ -28,24 +28,7 @@ The system separates measurement, routing decisions, and execution across four s
 3. **Trigger Engine (`trigger.py`, 416 lines) and Quartermaster:** Quartermaster is the operator role owning inference health. It runs `trigger.py` to rank lanes per workload class in `routing-policy.json`, surface resets inside 6 hours, and recommend fleet mode flips (`low_burn`, `normal`, or `fast_burn`).
 4. **Execution Failover (`lane-run`, 1,328 lines) and `/show`:** `lane-run` runs prompts across ordered cross-family lanes with timeouts, privacy blocks, and commit guards. Typing `/show` refreshes the live utilization dashboard in place.
 
-```mermaid
-flowchart TD
-    M1["Local JSONL rate_limits & CLI meters"] --> P["pacer.py (every 2h, passive)"]
-    M2["Provider Quota APIs (5h & 7d)"] --> P
-    M3["Citadel SQLite Ledger & Admin API"] --> P
-    M4["SSH nvidia-smi & Cloud GPU Balance"] --> P
-    P -->|"atomic write"| J["utilization-pacer.json (18 lanes)"]
-    J --> T["trigger.py + Quartermaster"]
-    O["reset-overrides.json"] --> T
-    T -->|"silent per-job rank"| RP["routing-policy.json"]
-    T -->|"confirm-first / 5-match auto"| FM["Fleet Mode: low_burn / normal / super_burn"]
-    T -->|"on-demand"| SH["/show Live Dashboard"]
-    RP --> LR["lane-run Cross-Family Failover"]
-    LR --> W1["Coding: Gemini / ZDR / Healthy Codex"]
-    LR --> W2["Public Batch: GLM Max / MiniMax / xAI"]
-    LR --> W3["API & Evals: OpenAI & Google Credits"]
-    LR --> W4["Local & Cloud GPU: DGX / Colab"]
-```
+![Multi-Account Inference Orchestrator architecture flowchart: meters into pacer.py, atomic utilization-pacer.json, trigger.py + Quartermaster, routing-policy.json, Fleet Mode Control, /show Live Dashboard, and lane-run cross-family failover](/images/blog/orchestrator-architecture-flowchart.png)
 
 Control runs at two speeds. Per-job lane selection happens silently via `routing-policy.json` with zero human pings. Fleet-wide mode switches pass through hysteresis, a 6-hour cooldown, and a confirmation gate.
 
