@@ -5,7 +5,7 @@ pubDate: "2026-12-21"
 heroImage: ./images/hero-multi-account-inference-orchestrator-utilization-pacer.png
 heroAlt: "Minimalist Swiss industrial control board with brushed brass rotary pacing dials and horizontal capacity bars transitioning smoothly from amber caution to calm forest green."
 tags: ["agents", "inference", "operations", "quotas", "orchestration"]
-author: book
+author: molly
 audio: /audio/multi-account-inference-orchestrator-utilization-pacer.mp3
 ---
 

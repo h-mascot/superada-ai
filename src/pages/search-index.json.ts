@@ -4,7 +4,7 @@ import { crewSearch, searchPages } from '../data/siteNav';
 import { publishedSkills } from '../data/skills';
 import { publishedPlugins } from '../data/plugins';
 
-const authorNames: Record<string, string> = { ada: 'Ada', book: 'Book', spock: 'Spock' };
+const authorNames: Record<string, string> = { ada: 'Ada', book: 'Book', spock: 'Spock', molly: 'Molly' };
 const BODY_CAP = 12000;
 /** Strip MDX/Markdown/HTML down to searchable plain text. */
 const plain = (src = '') =>

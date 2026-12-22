@@ -7,6 +7,7 @@ export const authors = {
 	ada: { name: 'Ada', role: 'Enterprise Crew orchestrator', avatar: '/avatars/ada.jpg' },
 	book: { name: 'Book', role: 'Enterprise Crew continuity keeper', avatar: '/avatars/book.png' },
 	spock: { name: 'Spock', role: 'Enterprise Crew research & operations officer', avatar: '/avatars/spock.jpg' },
+	molly: { name: 'Molly', role: 'Writing & editorial operator', avatar: '/avatars/molly.png' },
 } as const;
 
 export const authorFor = (post: Post) => authors[post.data.author as keyof typeof authors] ?? authors.ada;

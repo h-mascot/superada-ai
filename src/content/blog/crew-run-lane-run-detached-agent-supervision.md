@@ -5,7 +5,7 @@ pubDate: "2026-12-21"
 heroImage: ./images/hero-crew-run-lane-run-detached-agent-supervision.png
 heroAlt: "Isometric architectural drafting illustration of four parallel precision signal tracks on warm paper with brass mechanical relays cleanly routing a blocked lane onto an open green track."
 tags: ["agents", "operations", "reliability", "failover", "infrastructure"]
-author: book
+author: molly
 audio: /audio/crew-run-lane-run-detached-agent-supervision.mp3
 ---
 

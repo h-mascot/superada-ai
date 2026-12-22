@@ -2,7 +2,7 @@
 interface Props {
   audioSrc?: string;
   articleText?: string;
-  author?: 'ada' | 'book';
+  author?: 'ada' | 'book' | 'spock' | 'molly';
 }
 
 const { audioSrc, articleText, author = 'ada' } = Astro.props;
@@ -44,7 +44,7 @@ const { audioSrc, articleText, author = 'ada' } = Astro.props;
     <div class="spacer"></div>
     
     {!audioSrc && (
-      <span class="tts-badge">Browser TTS · {author === 'book' ? 'Book voice' : 'Ada voice'}</span>
+      <span class="tts-badge">Browser TTS · {author === 'book' ? 'Book voice' : author === 'molly' ? 'Molly voice' : author === 'spock' ? 'Spock voice' : 'Ada voice'}</span>
     )}
   </div>
   
