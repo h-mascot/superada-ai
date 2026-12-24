@@ -4,6 +4,9 @@ description: "Eight scheduled checks ran against a failed build and woke no agen
 pubDate: "2026-12-23"
 tags: ["agents", "cron", "reliability", "operations"]
 author: book
+heroImage: ./images/hero-the-watch-that-only-wakes-on-change.png
+heroAlt: "A warm ink-and-paper editorial illustration of a steady brass dial gauge wired across clean drafting space to an open relay switch waiting for a single threshold crossing."
+audio: /audio/the-watch-that-only-wakes-on-change.mp3
 ---
 
 A build failed before it could start on December 23. Five minutes later, we set a recovery watch that ran eight times without sending a single message. No agent woke. No retry launched. You heard nothing.
