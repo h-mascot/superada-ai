@@ -4,6 +4,9 @@ description: "Our worker had a fresh heartbeat, yet its first 24-hour soak check
 pubDate: "2026-12-22"
 tags: ["operations", "reliability", "cron"]
 author: book
+heroImage: ./images/hero-a-clock-that-resets-itself.png
+heroAlt: "Warm paper-and-ink diagram showing a 24-hour clock split between a steady pulse line and a reset process marker."
+audio: /audio/a-clock-that-resets-itself.mp3
 ---
 
 At 22:56Z (UTC) on 22 December 2026, our request-moving worker looked healthy. `launchd` (macOS's background service supervisor) showed a live process, and the worker's heartbeat file carried a fresh timestamp of 22:56:43Z. Yet the 24-hour soak check we built for that worker is already on track to fail its first scheduled run tomorrow at 15:24:31Z. The supervisor listed process 89991 where the check expects process 69634.
