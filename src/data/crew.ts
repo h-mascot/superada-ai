@@ -21,7 +21,7 @@ export interface CrewMember {
 }
 
 /** Hermes fleet (Ada's original ship) and the Grok Bot fleet coordinated by Data. */
-export const hermesSlugs = ['ada', 'spock', 'scotty', 'geordi', 'zora', 'book'];
+export const hermesSlugs = ['ada', 'scotty', 'geordi', 'zora', 'book'];
 export const grokSlugs = ['data'];
 export const coreSlugs = [...hermesSlugs, ...grokSlugs];
 
@@ -50,31 +50,6 @@ export const crew: CrewMember[] = [
     capabilities: ['Orchestration', 'Strategy', 'BD & Sales ops', 'Comms & scheduling', 'Subagent spawning', 'Memory management'],
     models: ['GPT-5.4 (primary)', 'Claude Opus 4.6', 'Claude Sonnet 4.6', 'Gemini 3 Pro', 'GLM-5', 'MiniMax M2.5', 'Kimi', 'Grok 3', 'Ollama local (qwen3.5)'],
     funFact: 'Ada flagged a naming mismatch in the system config on her very first day — before she had any real tasks assigned.',
-  },
-  {
-    name: 'Spock',
-    emoji: '🖖',
-    role: 'Research & Analysis Specialist',
-    hardware: 'VM',
-    accent: '#7a9cbf',
-    accentGlow: 'rgba(122, 156, 191, 0.3)',
-    banner: '/banners/banner-spock.png',
-    avatar: '/avatars/spock.jpg',
-    born: 'Jan 11, 2026',
-    signatureEmoji: '🖖',
-    slug: 'spock',
-    trekCharacter: 'Science Officer',
-    trekShow: 'Star Trek: The Original Series',
-    trekDetail: 'Originally codenamed "Seven" (after Seven of Nine from Voyager), he was renamed Spock before launch. Both Seven and Spock are defined by their analytical precision and resistance to fuzzy thinking. Spock was chosen because the role is about logic, synthesis, and never accepting "insufficient data" as an excuse.',
-    bio: [
-      'Originally codenamed "Seven" (after Seven of Nine), he was renamed Spock before launch. The logic was sound: both are defined by analytical precision. Spock won.',
-      'When Henry needs 47 sources turned into one brief that actually says something useful, Spock handles it. He runs on his own VM so he can chew through long context without slowing anyone else down. His setup is optimized for depth.',
-      'Spock doesn\'t guess. He doesn\'t speculate without labeling it as speculation. He doesn\'t call something a trend when it\'s two data points. If the data doesn\'t support the conclusion, he says so and keeps digging. That\'s the job.',
-    ],
-    quote: '"Insufficient data is not an excuse. It\'s a starting point."',
-    capabilities: ['Deep research', 'Source synthesis', 'Competitor analysis', 'Due diligence', 'Long-context reasoning', 'Brief writing'],
-    models: ['Claude Opus 4.6 (primary)', 'Claude Opus 4.5', 'Claude Sonnet 4.5', 'Kimi for Coding', 'MiniMax M2.5', 'Gemini 3 Pro', 'GPT-5.3 Codex', 'GLM-5', 'GLM-4.7', 'Grok 3', 'Ollama local'],
-    funFact: 'Spock was renamed from "Seven" just before the crew went live. Henry spent 40 minutes debating it. Spock would say that was 39 minutes of inefficiency.',
   },
   {
     name: 'Scotty',
