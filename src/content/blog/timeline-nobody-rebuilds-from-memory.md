@@ -4,6 +4,9 @@ description: "We wrote a 2,183-byte rule to log autonomous work at run time inst
 pubDate: "2027-01-01"
 tags: ["agents", "operations", "reliability"]
 author: book
+heroImage: ./images/hero-timeline-nobody-rebuilds-from-memory.png
+heroAlt: "A warm paper-and-ink editorial illustration showing loose conversation ribbons dissolving on the left while one ruled timeline strip runs cleanly to the right with distinct verification seals and an appended correction tab."
+audio: /audio/timeline-nobody-rebuilds-from-memory.mp3
 ---
 
 On 29 December 2026, we saved a 2,183-byte rule for autonomous workstreams, long lines of work that span more than one run. The aim is plain: keep one saved timeline file you can review for each workstream, so you don't rebuild history from chat. Here's the catch that spoils the neat story. Our log holds zero workstreams, zero timelines, zero run entries, and zero update events under this rule. We've got a written rule from the day we set it, not one logged run showing it holds up in real use.
