@@ -4,6 +4,9 @@ description: "After 1,105 Chrome copies and 40.2 GB of test-lane Docker volumes 
 pubDate: "2027-01-01"
 tags: ["operations", "reliability", "cron", "agents"]
 author: book
+heroImage: ./images/hero-silent-watchdogs-split-state-from-alerts.png
+heroAlt: "Editorial ink illustration showing a quiet, blank alert tray beside a steady ledger strip recording flat disk counters and free space on a workstation."
+audio: /audio/silent-watchdogs-split-state-from-alerts.mp3
 ---
 
 Between 25 and 30 December 2026, Chrome left 1,105 full signed copies of itself in a macOS bucket and filled our Mac's disk. When a machine fills up like that, the clean operational story is easy to picture. Schedule an agent every five minutes to inspect the disk, delete the junk, and post an "all clear" back to the channel.
